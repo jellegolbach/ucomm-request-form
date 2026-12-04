@@ -1,0 +1,1577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Request design, print, photo, video, story, event, stationery, nametag, and mailing support from University Communications and Marketing.">
+<meta name="robots" content="noindex">
+<title>UCOMM Request Form</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  /* Layout: Patriots Blue brand band with a Colonial Red rule, a four-step tracker, then one white form card per screen.
+     Brand: UC Brand Guide (July 2023) -- Colonial Red #B21E27, Patriots Blue #131D45, UC Gray #D1D2D3, UC Dark Gray #646469;
+     Source Sans Pro (served as Source Sans 3) with Arial as the approved fallback; headers bold and uppercase. */
+  :root{
+    --red:#B21E27; --red-hover:#951921; --blue:#131D45;
+    --bg:#F2F3F5; --surface:#FFFFFF; --surface-2:#F6F7F9;
+    --text:#1A1F36; --text-dim:#5D5F68; --border:#D1D2D3; --input-border:#8A8C95;
+    --accent-text:#B21E27; --accent-soft:#FBEDEE; --on-red:#FFFFFF;
+    --band:#131D45; --band-ink:#FFFFFF; --band-dim:#BFC4D8;
+    --step-done:#131D45; --ico-bg:#E8EAF2; --ico-fg:#131D45;
+    --focus:#131D45; --success:#1F6B45; --success-soft:#E6F2EB; --warn:#7A4F00; --warn-soft:#FFF4DA;
+    --font:"Source Sans 3","Source Sans Pro",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0A0F24; --surface:#121A3A; --surface-2:#18214A;
+      --text:#EEF0F6; --text-dim:#A7ACC0; --border:#2A3463; --input-border:#5A6599;
+      --accent-text:#F2838A; --accent-soft:#3A1B2A;
+      --band-dim:#AEB5D3; --step-done:#7D8CD6; --ico-bg:#1F2A5C; --ico-fg:#D3D9F5;
+      --focus:#AFC0FF; --success:#6FCB98; --success-soft:#143326; --warn:#F2C46B; --warn-soft:#3A2E12;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A0F24; --surface:#121A3A; --surface-2:#18214A;
+    --text:#EEF0F6; --text-dim:#A7ACC0; --border:#2A3463; --input-border:#5A6599;
+    --accent-text:#F2838A; --accent-soft:#3A1B2A;
+    --band-dim:#AEB5D3; --step-done:#7D8CD6; --ico-bg:#1F2A5C; --ico-fg:#D3D9F5;
+    --focus:#AFC0FF; --success:#6FCB98; --success-soft:#143326; --warn:#F2C46B; --warn-soft:#3A2E12;
+    color-scheme:dark;
+  }
+
+  *{ box-sizing:border-box; }
+  body{ background:var(--bg); color:var(--text); font-family:var(--font); font-size:16px; line-height:1.45; padding-bottom:96px; }
+  button, input, select, textarea{ font-family:inherit; }
+  button{ cursor:pointer; }
+
+  /* Brand band */
+  .band{ background:var(--band); color:var(--band-ink); border-bottom:4px solid var(--red); }
+  .band-inner{
+    max-width:760px; margin:0 auto; padding-block:16px;
+    padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .band-logo{ height:46px; width:auto; flex:none; }
+  .band-title{ min-width:0; }
+  .band .org{ font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--band-dim); font-weight:600; }
+  .band h1{ margin:0; font-size:1.55rem; line-height:1.15; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; }
+  .badge{ font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; border:1px solid rgba(255,255,255,0.45); border-radius:99px; padding:3px 9px; color:var(--band-ink); }
+  .band-actions{ margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
+  .btn-band{ background:transparent; color:var(--band-ink); border:1px solid rgba(255,255,255,0.4); border-radius:8px; padding:7px 12px; font-size:0.88rem; font-weight:600; min-height:38px; }
+  .btn-band:hover{ background:rgba(255,255,255,0.1); }
+  .btn-band[aria-pressed="true"]{ background:var(--band-ink); color:var(--band); }
+  .btn-band:focus-visible{ outline:2px solid #FFFFFF; outline-offset:2px; }
+
+  .wrap{
+    max-width:760px; margin:0 auto; padding-block:20px 0;
+    padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Step tracker */
+  .steps{ list-style:none; margin:0 0 14px; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; }
+  .steps li{ border-top:4px solid var(--border); padding-top:6px; font-size:0.85rem; font-weight:600; color:var(--text-dim); min-width:0; }
+  .steps li .n{ font-variant-numeric:tabular-nums; margin-right:4px; }
+  .steps li.done{ border-color:var(--step-done); color:var(--text); }
+  .steps li.current{ border-color:var(--red); color:var(--text); }
+  @media (max-width:480px){ .steps li{ font-size:0.75rem; } }
+
+  /* Request summary chips */
+  .trail{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; }
+  .trail:empty{ display:none; }
+  .chip{ font-size:0.85rem; background:var(--surface); border:1px solid var(--border); color:var(--text); padding:3px 10px; border-radius:99px; }
+  .chip-k{ color:var(--text-dim); margin-right:4px; }
+
+  /* Card + screen heading */
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:28px; }
+  @media (max-width:520px){ .card{ padding:20px 16px; } }
+  .q-eyebrow{ font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-text); font-weight:700; margin-bottom:4px; }
+  .q-title{ font-size:1.35rem; line-height:1.2; font-weight:700; text-transform:uppercase; letter-spacing:0.02em; margin:0 0 6px; text-wrap:balance; }
+  .q-title:focus{ outline:none; }
+  .q-help{ color:var(--text-dim); margin:0 0 6px; max-width:62ch; }
+  .req-legend{ font-size:0.85rem; color:var(--text-dim); margin:0 0 20px; }
+  .req{ color:var(--accent-text); font-weight:700; }
+
+  /* Fields */
+  .field{ margin:0 0 18px; }
+  fieldset.field{ border:0; padding:0; min-width:0; }
+  .field > label, .field > legend{ display:block; font-size:0.95rem; font-weight:600; margin-bottom:6px; padding:0; }
+  .hint{ font-size:0.88rem; color:var(--text-dim); margin:-10px 0 18px; max-width:62ch; }
+  input[type=text], input[type=email], input[type=tel], input[type=date], input[type=number], select, textarea{
+    width:100%; padding:10px 12px; border:1px solid var(--input-border); border-radius:8px;
+    background:var(--surface); color:var(--text); font-size:1rem; min-height:44px;
+  }
+  textarea{ min-height:96px; resize:vertical; }
+  ::placeholder{ color:var(--text-dim); opacity:0.75; }
+  input:user-invalid, select:user-invalid, textarea:user-invalid{ border-color:var(--accent-text); box-shadow:0 0 0 1px var(--accent-text); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible, .cat-btn:focus-visible{ outline:2px solid var(--focus); outline-offset:2px; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+  @media (max-width:520px){ .grid2{ grid-template-columns:1fr; } }
+
+  /* Single-choice pills (styled radios) */
+  .choice-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .choice{
+    position:relative; flex:1 1 140px; display:flex; align-items:center; gap:10px; min-height:46px;
+    border:1px solid var(--input-border); background:var(--surface); border-radius:8px; padding:10px 14px;
+    font-weight:600; color:var(--text); cursor:pointer;
+  }
+  .choice::before{ content:""; flex:none; width:18px; height:18px; border-radius:50%; border:2px solid var(--input-border); background:var(--surface); }
+  .choice:hover{ border-color:var(--accent-text); }
+  .choice:has(input:checked), .choice.selected{ border-color:var(--red); background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--red); }
+  .choice:has(input:checked)::before, .choice.selected::before{ border:5px solid var(--red); }
+  .choice:has(input:focus-visible){ outline:2px solid var(--focus); outline-offset:2px; }
+  .choice input{ position:absolute; inset:0; margin:0; opacity:0; pointer-events:none; }
+
+  /* Multi-select checklists */
+  .checks{ display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:8px; }
+  .check{ display:flex; align-items:center; gap:10px; border:1px solid var(--border); border-radius:8px; padding:9px 12px; background:var(--surface); cursor:pointer; min-height:44px; }
+  .check:hover{ border-color:var(--input-border); }
+  .check:has(input:checked){ border-color:var(--red); background:var(--accent-soft); }
+  .check input, .checkline input{ accent-color:var(--red); width:18px; height:18px; margin:0; flex:none; }
+  .checkline{ display:flex; align-items:flex-start; gap:10px; margin-bottom:14px; }
+  .checkline input{ margin-top:2px; }
+
+  /* Follow-up questions that appear after an answer */
+  .cond{ background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:16px 16px 0; margin:-6px 0 18px; }
+  .cond .cond{ background:var(--surface); }
+  .cond-flag{ display:none; font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-text); font-weight:700; margin-bottom:10px; }
+  :root[data-notes="on"] .cond-flag{ display:block; }
+
+  .section-label{ font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dim); margin:26px 0 14px; padding-top:18px; border-top:1px solid var(--border); }
+
+  .note-box{ background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; font-size:0.95rem; color:var(--text); margin-bottom:18px; }
+  .build-note{ display:none; border-style:dashed; color:var(--text-dim); }
+  .build-note::before{ content:"Build note: "; font-weight:700; color:var(--accent-text); }
+  :root[data-notes="on"] .build-note{ display:block; }
+  .lead-note{ border-radius:8px; padding:10px 12px; font-size:0.92rem; margin:-8px 0 18px; background:var(--surface-2); border:1px solid var(--border); color:var(--text-dim); }
+  .lead-note.warn{ background:var(--warn-soft); border-color:var(--warn); color:var(--text); }
+
+  /* Buttons */
+  .btn{ border:1px solid var(--input-border); background:var(--surface); color:var(--text); border-radius:8px; padding:10px 16px; font-size:0.95rem; font-weight:600; min-height:44px; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+  .btn:hover{ border-color:var(--text); }
+  .btn-primary{ background:var(--red); color:var(--on-red); border-color:var(--red); padding:11px 22px; }
+  .btn-primary:hover{ background:var(--red-hover); border-color:var(--red-hover); }
+  .btn-ghost{ background:transparent; border-color:transparent; color:var(--text-dim); }
+  .btn-ghost:hover{ color:var(--text); border-color:var(--border); }
+  .actions{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:24px; padding-top:18px; border-top:1px solid var(--border); }
+  .form-error{ margin-top:18px; border:1px solid var(--accent-text); background:var(--accent-soft); color:var(--text); border-radius:8px; padding:10px 12px; font-weight:600; }
+
+  /* Landing categories */
+  .cat-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:18px; }
+  @media (max-width:520px){ .cat-grid{ grid-template-columns:1fr; } }
+  .cat-btn{
+    display:grid; grid-template-columns:40px minmax(0,1fr); grid-template-rows:auto 1fr; gap:2px 12px; align-items:start; text-align:left;
+    border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:10px; padding:14px; font:inherit;
+  }
+  .cat-btn:hover{ border-color:var(--red); box-shadow:inset 0 0 0 1px var(--red); }
+  .cat-btn .ico{ grid-row:1 / span 2; width:40px; height:40px; border-radius:8px; background:var(--ico-bg); color:var(--ico-fg); display:grid; place-items:center; }
+  .cat-btn .ico svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .cat-btn .name{ font-weight:700; font-size:1.05rem; }
+  .cat-btn .desc{ font-size:0.92rem; color:var(--text-dim); }
+
+  /* Review + confirmation */
+  .review-list{ margin:18px 0 0; }
+  .review-item{ display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:2px 18px; padding:10px 0; border-bottom:1px solid var(--border); }
+  .review-item:last-child{ border-bottom:none; }
+  @media (max-width:560px){ .review-item{ grid-template-columns:1fr; } }
+  .review-item dt{ color:var(--text-dim); font-size:0.92rem; }
+  .review-item dd{ margin:0; font-weight:600; overflow-wrap:anywhere; white-space:pre-wrap; }
+  .review-item dd.empty{ color:var(--text-dim); font-weight:400; font-style:italic; }
+  .success-mark{ width:48px; height:48px; border-radius:50%; background:var(--success-soft); color:var(--success); display:grid; place-items:center; margin-bottom:12px; }
+  .success-mark svg{ width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* Reviewer feedback panel */
+  .fb-toggle{
+    position:fixed; right:calc(16px + env(safe-area-inset-right, 0px)); bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+    background:var(--surface); color:var(--text); border:1px solid var(--input-border); border-radius:99px;
+    padding:8px 14px; font-weight:600; font-size:0.88rem; box-shadow:0 2px 10px rgba(19,29,69,0.18); z-index:40;
+  }
+  .fb-panel{
+    position:fixed; right:calc(16px + env(safe-area-inset-right, 0px)); left:calc(16px + env(safe-area-inset-left, 0px)); bottom:calc(64px + env(safe-area-inset-bottom, 0px));
+    max-width:380px; margin-left:auto; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px;
+    box-shadow:0 10px 30px rgba(19,29,69,0.25); z-index:41; max-height:60vh; overflow-y:auto;
+  }
+  .fb-panel h3{ margin:0 0 3px; font-size:1rem; text-transform:uppercase; letter-spacing:0.03em; }
+  .fb-panel .fb-context{ font-size:0.82rem; color:var(--text-dim); margin-bottom:10px; }
+  .fb-panel textarea{ min-height:72px; }
+  .fb-list{ margin:12px 0; display:flex; flex-direction:column; gap:8px; }
+  .fb-note{ background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:0.9rem; }
+  .fb-note .fb-note-screen{ font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--accent-text); display:block; margin-bottom:3px; }
+  .fb-note-row{ display:flex; justify-content:space-between; gap:8px; }
+  .fb-note-row button{ background:none; border:none; color:var(--text-dim); font-size:0.8rem; text-decoration:underline; padding:0; }
+  .fb-actions{ display:flex; gap:8px; margin-top:8px; }
+  .toast{
+    position:fixed; left:50%; bottom:calc(70px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%);
+    background:var(--text); color:var(--bg); padding:8px 16px; border-radius:99px; font-size:0.9rem; font-weight:600;
+    z-index:50; opacity:0; transition:opacity 0.25s ease; pointer-events:none; max-width:calc(100% - 32px);
+  }
+  .toast.show{ opacity:1; }
+
+  .slate-ref{ margin-top:8px; }
+  .slate-ref summary{ cursor:pointer; font-weight:700; margin:10px 0; }
+  .slate-ref-list{ font-size:0.95rem; color:var(--text-dim); line-height:1.55; }
+
+  .fb-toggle[hidden], .fb-panel[hidden]{ display:none !important; }
+  .submit-error{ margin-top:18px; border:1px solid var(--accent-text); background:var(--accent-soft); border-radius:8px; padding:10px 12px; }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+
+<header class="band">
+  <div class="band-inner">
+    <img class="band-logo" alt="University of the Cumberlands" width="47" height="46" src="data:image/png;base64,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">
+    <div class="band-title">
+      <div class="org">University Communications and Marketing</div>
+      <h1>Request Form</h1>
+    </div>
+    <div class="band-actions">
+      <button type="button" class="btn-band" id="notesBtn" aria-pressed="false" hidden>Build notes</button>
+      <button type="button" class="btn-band" id="restartBtn">Start over</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <ol class="steps" id="steps" aria-label="Progress"></ol>
+  <div class="trail" id="trail"></div>
+  <main id="main"></main>
+</div>
+
+<button class="fb-toggle" id="fbToggle" hidden>Feedback <span id="fbCount"></span></button>
+<div class="fb-panel" id="fbPanel" hidden>
+  <h3>Notes on this draft</h3>
+  <div class="fb-context">Attached to: <span id="fbScreenName">&mdash;</span></div>
+  <textarea id="fbInput" placeholder="e.g. &quot;need a field for X here&quot; or &quot;this question is confusing&quot;"></textarea>
+  <div class="fb-actions">
+    <button class="btn btn-primary" id="fbAdd" style="flex:1">Add note</button>
+    <button class="btn" id="fbClose">Close</button>
+  </div>
+  <div class="fb-list" id="fbList"></div>
+  <div class="fb-actions" id="fbBulk" hidden>
+    <button class="btn" id="fbCopy" style="flex:1">Copy all notes</button>
+    <button class="btn btn-ghost" id="fbClear">Clear all</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var main = document.getElementById('main');
+  var trailEl = document.getElementById('trail');
+
+  var RECURRING = ['Homecoming', 'Shoes4Souls', 'Commencement', 'Other'];
+  var PRINT_PAPER_MAP = {
+    '4x6 Folded Card': '8.5x11 Cover Smooth',
+    '5x7 Folded Card': '8.5x11 Cover Smooth',
+    '5x7 Postcard': 'C2S or Cover Smooth (depending on whether it needs to be written on)',
+    'General Flyer': '8.5x11 Text Smooth',
+    'Poster': '11x17 Text Smooth',
+    'Business Card': '12x18 or 13x19 C2S 16pt',
+    'Adhesive / Decal': 'Decal Paper (12x18; multiple smaller decals can be placed on one sheet)',
+    'Small Program': '8.5x11 Text (if a cover is included)',
+    'Small Program Cover': '11x17 Cover Smooth, printed first and scored',
+    'Large Program': '11x17 Text Smooth',
+    'Large Program Cover': '12x18 Cover Smooth',
+    'Not sure / something else': null
+  };
+  var PRINT_ITEMS = Object.keys(PRINT_PAPER_MAP);
+  var SLATE_DEPTS = ["Academic Department","Admissions Graduate","Admissions UCO","Admissions UG Main","Admissions/DSO – Executive Athletics","Centralized Enrollment Processing","Information Technology","Other (not listed)","Registrar","Student Access Hub","Student Financial Center","Student Success Executive","Student Success Graduate","Student Success UCO","Student Success UG Main","Transfer Credit Department"];
+  var SLATE_SUBJECTS = ["Application record","Bin movement checklists or materials","Course preference form or course academic profile","Duplicate record needs merged","Events","Integration error","Mailing","New project","Directors only","Other","Out of office for texting","Applicant portals staff","Queries","Reader review forms","Return mail","Training","Transfer credit evaluation","Update staff assignments","User add new","User remove"];
+  var SLATE_BRANCHES = [
+    {subject:'Return mail', asks:'What type of mail was returned (e.g. t-shirt, viewbook), plus a photo upload of the address label.'},
+    {subject:'Out of office for texting', asks:'What dates you’ll be out, and who in your department applicants/students should be referred to in the meantime.'},
+    {subject:'User add new', asks:'The new user’s first and last name, title, UC email address, and UC phone number.'},
+    {subject:'User remove', asks:'Who needs to be removed, and whether they’re moving departments at UC or leaving UC entirely.'},
+    {subject:'Update staff assignments', asks:'The updated assignments, typed out or uploaded as a document (e.g. a departmental spreadsheet).'},
+    {subject:'New project', asks:'A description of the project, who else needs to be involved, any supporting documents, and an expected timeline.'}
+  ];
+
+  var CATEGORIES = [
+    {id:'project', name:'Project', desc:'A print piece, brochure, campaign, or similar deliverable.'},
+    {id:'media', name:'Media', desc:'Photography, video, or social media.'},
+    {id:'story', name:'Story', desc:'A news or feature story idea.'},
+    {id:'event', name:'Event', desc:'Marketing and promotion support for an event.'},
+    {id:'stationary', name:'Stationery', desc:'Business cards, letterhead, and envelopes.'},
+    {id:'nametag', name:'Nametag', desc:'A new or replacement nametag.'},
+    {id:'mailing', name:'Mailing', desc:'Postcards, letters, and payment requests, including design, print, and mailing.'},
+    {id:'slate', name:'Slate', desc:'A CRM ticket. This takes you to the Slate ticket form.'}
+  ];
+
+  var ICONS = {
+    project:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+    media:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+    story:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 16h4"/>',
+    event:'<rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    stationary:'<rect x="3" y="6" width="18" height="12" rx="1.5"/><circle cx="8.5" cy="11" r="2"/><path d="M6 15.5c.6-1.2 1.5-1.8 2.5-1.8s1.9.6 2.5 1.8M14 10h4M14 13h4"/>',
+    nametag:'<rect x="4" y="7" width="16" height="13" rx="1.5"/><path d="M10 4h4v5h-4z"/><path d="M8 14h8M9 17h6"/>',
+    mailing:'<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+    slate:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 8v1.5M14 11.25v1.5M14 14.5V16"/>'
+  };
+
+  // Typical lead times, from the "UCOMM Menu | Lead Times" table in the UC Brand Guide (business days).
+  var LEAD_TIMES = {
+    project:{days:10, text:'Design and copywriting usually take 10 to 15 business days, plus 2 weeks if it needs to be printed.'},
+    media:{days:10, text:'Headshots take about 10 business days, event shoots 10 to 15, and promotional video about 45 days plus editing.'},
+    story:{days:15, text:'Press releases take about 15 business days.'},
+    event:{days:10, text:'Flyers take about 10 business days, and promotional event posts about 30 days.'},
+    stationary:{days:3, text:'Reprints take about 3 business days. New or updated designs take longer.'},
+    mailing:{days:5, text:'Postcards take about 1 week and mailings under 5,000 pieces about 2 weeks, plus design and print time.'}
+  };
+
+  var SOFT_REQUIRED = {recurringWhichOther:1, printItem:1, printPaperChoice:1, printCustomSpec:1, printQty:1,
+    mpPurposeOther:1, mpMessageOther:1, mpAudienceOther:1, mpFormatOther:1, smPlatformOther:1, mailSides:1, mailColor:1};
+
+  var AP_MONTHS = ['Jan.','Feb.','March','April','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];
+  function fmtDate(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return iso;
+    return AP_MONTHS[parseInt(m[2],10)-1] + ' ' + parseInt(m[3],10) + ', ' + m[1];
+  }
+  function businessDaysUntil(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return null;
+    var target = new Date(+m[1], +m[2]-1, +m[3]);
+    var d = new Date(); d = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var count = 0;
+    while (d < target){ d.setDate(d.getDate()+1); var wd = d.getDay(); if (wd !== 0 && wd !== 6) count++; }
+    return count;
+  }
+
+  var state = {
+    screen: 'landing',
+    category: null,
+    trail: [],       // {q, a} in order for breadcrumb + review
+    history: [],      // {screen, trailLen} snapshots for Back
+    saved: {},        // screen -> field values, so Back never wipes answers
+    submitted: false
+  };
+
+  var feedback = [];
+  try {
+    var saved = localStorage.getItem('ucomm_form_feedback');
+    if (saved) feedback = JSON.parse(saved);
+  } catch(e){ feedback = []; }
+
+  function saveFeedback(){
+    try { localStorage.setItem('ucomm_form_feedback', JSON.stringify(feedback)); } catch(e){}
+  }
+
+  function screenLabel(){
+    var labels = {
+      landing:'Landing question', contact:'Contact info', slate:'Slate redirect',
+      'project-branch':'Project', 'media-branch':'Media — photo or video',
+      'media-photo-branch':'Media — photo type', 'media-headshot':'Media — headshot',
+      'media-event':'Media — event photography', 'media-marketing':'Media — marketing/campaign photos', 'media-video':'Media — video',
+      'media-social':'Media — social media',
+      story:'Story', event:'Event', stationary:'Stationery', nametag:'Nametag', mailing:'Mailing', review:'Review'
+    };
+    return labels[state.screen] || state.screen;
+  }
+
+  // Validation messages appear inline, right above the screen's buttons, and stay until the requester changes something.
+  function toast(msg){
+    var box = document.getElementById('formError');
+    if (box){
+      box.textContent = msg;
+      box.hidden = false;
+      box.scrollIntoView({block:'center', behavior: reducedMotion() ? 'auto' : 'smooth'});
+      return;
+    }
+    notify(msg);
+  }
+  function reducedMotion(){
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return false; }
+  }
+  function scrollTop(){ window.scrollTo({top:0, behavior: reducedMotion() ? 'auto' : 'smooth'}); }
+  function focusTitle(){
+    var t = main.querySelector('.q-title');
+    if (t){ t.setAttribute('tabindex','-1'); try { t.focus({preventScroll:true}); } catch(e){} }
+  }
+  function attrq(s){ return String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"'); }
+  function snapshot(){
+    var form = main.querySelector('form');
+    if (!form) return;
+    var vals = [];
+    form.querySelectorAll('input, select, textarea').forEach(function(el){
+      if (el.type === 'radio' || el.type === 'checkbox'){
+        if (el.checked) vals.push({kind:el.type, id:el.id, name:el.name, value:el.value});
+      } else if (el.id && el.value){
+        vals.push({kind:'value', id:el.id, value:el.value});
+      }
+    });
+    state.saved[state.screen] = vals;
+  }
+  function restore(){
+    var vals = state.saved[state.screen];
+    if (!vals) return;
+    vals.forEach(function(v){
+      var el;
+      if (v.kind === 'value'){
+        el = document.getElementById(v.id);
+        if (!el) return;
+        el.value = v.value;
+        el.dispatchEvent(new Event('input', {bubbles:true}));
+        el.dispatchEvent(new Event('change', {bubbles:true}));
+      } else {
+        el = v.id ? document.getElementById(v.id) : main.querySelector('input[name="'+attrq(v.name)+'"][value="'+attrq(v.value)+'"]');
+        if (!el) return;
+        el.checked = true;
+        el.dispatchEvent(new Event('change', {bubbles:true}));
+      }
+    });
+  }
+  function notify(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); }, 1800);
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function go(screen, opts){
+    opts = opts || {};
+    snapshot();
+    if (opts.record !== false) {
+      state.history.push({screen: state.screen, trailLen: state.trail.length});
+    }
+    state.screen = screen;
+    render();
+    scrollTop();
+    focusTitle();
+  }
+
+  function back(){
+    snapshot();
+    var prev = state.history.pop();
+    if (!prev) { return goLanding(); }
+    state.trail = state.trail.slice(0, prev.trailLen);
+    state.screen = prev.screen;
+    render();
+    scrollTop();
+    focusTitle();
+  }
+
+  function record(q, a){
+    state.trail.push({q:q, a:a});
+  }
+
+  function goLanding(){
+    state.screen = 'landing';
+    state.category = null;
+    state.trail = [];
+    state.history = [];
+    state.saved = {};
+    state.submitted = false;
+    state.firstName = '';
+    state.lastName = '';
+    render();
+    scrollTop();
+  }
+
+  document.getElementById('restartBtn').addEventListener('click', goLanding);
+
+  // ---------- shared field builders ----------
+  function field(inner, id){ return '<div class="field">'+inner+'</div>'; }
+  function reqMark(id, required){
+    return (required || SOFT_REQUIRED[id]) ? ' <span class="req" aria-hidden="true">*</span>' : '';
+  }
+  function labelText(forId, text, required){
+    return '<label for="'+forId+'">'+esc(text)+reqMark(forId, required)+'</label>';
+  }
+  function legendText(name, text, required){
+    return '<legend>'+esc(text)+reqMark(name, required)+'</legend>';
+  }
+  function textInput(id, label, placeholder, type, required){
+    type = type || 'text';
+    return field(labelText(id,label,required)+'<input type="'+type+'" id="'+id+'" placeholder="'+esc(placeholder||'')+'"'+(required?' required':'')+'>');
+  }
+  function textareaInput(id, label, placeholder, required){
+    return field(labelText(id,label,required)+'<textarea id="'+id+'" placeholder="'+esc(placeholder||'')+'"'+(required?' required':'')+'></textarea>');
+  }
+  function selectInput(id, label, options, required){
+    var opts = '<option value="" disabled selected>Choose one…</option>' + options.map(function(o){ return '<option value="'+esc(o)+'">'+esc(o)+'</option>'; }).join('');
+    return field(labelText(id,label,required)+'<select id="'+id+'"'+(required?' required':'')+'>'+opts+'</select>');
+  }
+  function choiceGroup(name, label, options, required){
+    if (required === undefined) required = true;
+    var html = '<fieldset class="field">'+legendText(name,label,required)+'<div class="choice-row" id="grp_'+name+'">';
+    options.forEach(function(o, i){
+      html += '<label class="choice" data-value="'+esc(o)+'"><input type="radio" name="'+name+'" value="'+esc(o)+'"'+(required?' required':'')+'><span>'+esc(o)+'</span></label>';
+    });
+    html += '</div></fieldset>';
+    return html;
+  }
+  // Listens to the radio's own change event, so mouse, touch and keyboard (arrow keys) all update the form.
+  function wireChoiceGroup(name, onChange){
+    var group = document.getElementById('grp_'+name);
+    if(!group) return;
+    group.querySelectorAll('input[type=radio]').forEach(function(inp){
+      inp.addEventListener('change', function(){
+        group.querySelectorAll('.choice').forEach(function(l){ l.classList.toggle('selected', l.querySelector('input').checked); });
+        if (onChange && inp.checked) onChange(inp.value);
+      });
+    });
+  }
+  function getChoiceValue(name){
+    var checked = document.querySelector('input[name="'+name+'"]:checked');
+    return checked ? checked.value : null;
+  }
+  function checklistField(name, label, options, required){
+    var html = '<fieldset class="field">'+legendText(name,label,required)+'<div class="checks">';
+    options.forEach(function(o, i){
+      html += '<label class="check"><input type="checkbox" name="'+name+'" value="'+esc(o)+'" id="'+name+'_'+i+'"><span>'+esc(o)+'</span></label>';
+    });
+    html += '</div></fieldset>';
+    return html;
+  }
+  function getChecklistValues(name){
+    return Array.prototype.slice.call(document.querySelectorAll('input[name="'+name+'"]:checked')).map(function(el){ return el.value; });
+  }
+  function wireOtherToggle(name, condId, value){
+    var cb = document.querySelector('input[name="'+name+'"][value="'+(value||'Other')+'"]');
+    if (!cb) return;
+    var condEl = document.getElementById(condId);
+    function update(){ condEl.hidden = !cb.checked; }
+    cb.addEventListener('change', update);
+    update();
+  }
+  function sectionLabel(text){
+    return '<h3 class="section-label">'+esc(text)+'</h3>';
+  }
+  function cond(id, flagText, innerHtml, hiddenByDefault){
+    return '<div class="cond" id="'+id+'"'+(hiddenByDefault?' hidden':'')+'><span class="cond-flag">'+esc(flagText)+'</span>'+innerHtml+'</div>';
+  }
+
+  function screenHead(eyebrow, title, help){
+    return '<div class="q-eyebrow">'+esc(eyebrow)+'</div><h2 class="q-title">'+esc(title)+'</h2>'+(help?'<p class="q-help">'+esc(help)+'</p>':'');
+  }
+
+  function actionsRow(showBack, primaryLabel){
+    return '<div class="form-error" id="formError" role="alert" hidden></div><div class="actions">'+
+      (showBack !== false ? '<button type="button" class="btn btn-ghost" id="backBtn">&larr; Back</button>' : '<span></span>')+
+      '<button type="submit" class="btn btn-primary">'+esc(primaryLabel||'Continue')+'</button></div>';
+  }
+
+  function bindBack(){
+    var b = document.getElementById('backBtn');
+    if (b) b.addEventListener('click', back);
+  }
+
+  // Only the request's context shows up top; every answer is listed on the review screen.
+  var SUMMARY_KEYS = {'How can we help you?':'Request', 'Media type':'Media', 'Photography type':'Photo', 'Requester':'Requester', 'Date needed':'Needed by'};
+  function renderTrail(){
+    var items = state.trail.filter(function(t){ return SUMMARY_KEYS[t.q] && t.a && t.a !== '—'; });
+    trailEl.innerHTML = items.map(function(t){
+      return '<span class="chip"><span class="chip-k">'+esc(SUMMARY_KEYS[t.q])+'</span>'+esc(fmtDate(t.a))+'</span>';
+    }).join('');
+  }
+
+  var STEP_NAMES = ['Request type', 'Your info', 'Details', 'Review'];
+  function renderSteps(){
+    var cur = state.screen === 'landing' ? 0 : state.screen === 'contact' ? 1 : state.screen === 'review' ? 3 : 2;
+    if (state.submitted) cur = 4;
+    document.getElementById('steps').innerHTML = STEP_NAMES.map(function(n, i){
+      var cls = i < cur ? 'done' : i === cur ? 'current' : '';
+      return '<li class="'+cls+'"'+(i===cur?' aria-current="step"':'')+'><span class="n">'+(i+1)+'</span>'+esc(n)+'</li>';
+    }).join('');
+  }
+
+  function afterRender(){
+    var form = main.querySelector('form');
+    if (form){
+      var clearError = function(){ var b = document.getElementById('formError'); if (b) b.hidden = true; };
+      form.addEventListener('input', clearError);
+      form.addEventListener('change', clearError);
+    }
+    restore();
+    if (main.querySelector('.req')){
+      var anchor = main.querySelector('.q-help') || main.querySelector('.q-title');
+      if (anchor) anchor.insertAdjacentHTML('afterend', '<p class="req-legend"><span class="req">*</span> Required</p>');
+    }
+  }
+
+  // ---------- screens ----------
+  function renderLanding(){
+    var html = '<div class="card">' +
+      screenHead('Start here', 'How can we help you today?', 'Pick the option that best matches what you need. A few short questions follow.') +
+      '<div class="cat-grid">' +
+      CATEGORIES.map(function(c){
+        return '<button type="button" class="cat-btn" data-cat="'+c.id+'"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">'+ICONS[c.id]+'</svg></span><span class="name">'+esc(c.name)+'</span><span class="desc">'+esc(c.desc)+'</span></button>';
+      }).join('') +
+      '</div></div>';
+    main.innerHTML = html;
+    main.querySelectorAll('.cat-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var cat = btn.getAttribute('data-cat');
+        state.category = cat;
+        record('How can we help you?', CATEGORIES.filter(function(c){return c.id===cat;})[0].name);
+        if (cat === 'slate') { go('slate'); }
+        else { go('contact'); }
+      });
+    });
+  }
+
+  function renderContact(){
+    var catName = CATEGORIES.filter(function(c){return c.id===state.category;})[0].name;
+    var html = '<form id="screenForm"><div class="card">' +
+      screenHead(catName, 'A little about you', 'We’ll use this to follow up with you about your request.') +
+      selectInput('title','Title', ['Dr.','Mr.','Mrs.','Ms.']) +
+      '<div class="grid2">'+textInput('first','First Name','Pete',null,true)+textInput('last','Last Name','Patriot',null,true)+'</div>' +
+      textInput('email','Email','pete.patriot@ucumberlands.edu','email',true) +
+      '<p class="hint">Filled in from your name. Change it if it’s not right.</p>' +
+      textInput('phone','Office Phone','606.539.4241','tel') +
+      textInput('office','Office or Department','Alumni Relations',null,true) +
+      textInput('dateneeded','Date Needed','',
+        'date',true) +
+      '<p class="hint">Pick a date after today.</p>' +
+      (LEAD_TIMES[state.category] ? '<div class="lead-note" id="leadNote" aria-live="polite"></div>' : '') +
+      actionsRow(true, 'Continue') +
+      '</div></form>';
+    main.innerHTML = html;
+    bindBack();
+
+    var firstInput = document.getElementById('first');
+    var lastInput = document.getElementById('last');
+    var emailInput = document.getElementById('email');
+    var emailEditedManually = false;
+
+    var dateNeededInput = document.getElementById('dateneeded');
+    var todayDate = new Date();
+    var earliestAllowed = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate() + 1);
+    function toISODate(d){
+      return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+    dateNeededInput.min = toISODate(earliestAllowed);
+
+    var lead = LEAD_TIMES[state.category];
+    function updateLeadNote(){
+      var note = document.getElementById('leadNote');
+      if (!note || !lead) return;
+      var bd = businessDaysUntil(dateNeededInput.value);
+      var tooSoon = bd !== null && bd < lead.days;
+      note.classList.toggle('warn', tooSoon);
+      note.textContent = tooSoon
+        ? 'That date is ' + bd + ' business day' + (bd === 1 ? '' : 's') + ' away, sooner than our usual lead time. ' + lead.text + ' We’ll do our best, but it may not be possible.'
+        : 'Typical lead time: ' + lead.text;
+    }
+    dateNeededInput.addEventListener('input', updateLeadNote);
+    dateNeededInput.addEventListener('change', updateLeadNote);
+    updateLeadNote();
+
+    emailInput.addEventListener('input', function(){
+      emailEditedManually = true;
+    });
+
+    function slug(s){
+      return s.trim().toLowerCase().replace(/[^a-z-]/g, '');
+    }
+    function updateSuggestedEmail(){
+      if (emailEditedManually) return;
+      var f = slug(firstInput.value);
+      var l = slug(lastInput.value);
+      if (f && l){
+        emailInput.value = f + '.' + l + '@ucumberlands.edu';
+      } else {
+        emailInput.value = '';
+      }
+    }
+    firstInput.addEventListener('input', updateSuggestedEmail);
+    lastInput.addEventListener('input', updateSuggestedEmail);
+
+    document.getElementById('screenForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var dateNeededVal = dateNeededInput.value;
+      if (dateNeededVal && dateNeededVal <= toISODate(todayDate)){
+        toast('Date needed must be a future date — not today');
+        return;
+      }
+      state.firstName = document.getElementById('first').value || '';
+      state.lastName = document.getElementById('last').value || '';
+      record('Requester', (document.getElementById('first').value||'—')+' '+(document.getElementById('last').value||''));
+      record('Email', document.getElementById('email').value || '—');
+      if (document.getElementById('phone').value) record('Office phone', document.getElementById('phone').value);
+      record('Office', document.getElementById('office').value || '—');
+      record('Date needed', dateNeededVal || '—');
+      routeAfterContact();
+    });
+  }
+
+  function routeAfterContact(){
+    var map = {
+      project:'project-branch', media:'media-branch', story:'story',
+      event:'event', stationary:'stationary', nametag:'nametag', mailing:'mailing'
+    };
+    go(map[state.category]);
+  }
+
+  function renderSlate(){
+    var html = '<div class="card">' +
+      screenHead('Slate request', 'Slate tickets go through Slate', 'Slate is the CRM team’s own ticket system with its own required fields, so Slate requests aren’t submitted here. Please open a ticket in the Slate ticket form instead.') +
+      '<div class="note-box build-note">In the real form, this screen would immediately redirect to — or, if Slate’s CRM team can provide an embed snippet for this specific form, embed — the live Slate ticket form. The fields below are shown for reference only, pulled from Slate’s own field export, and are not editable here.</div>' +
+      '<details class="slate-ref"><summary>What the Slate ticket form asks for</summary><div class="slate-ref-list">' +
+        '<p><b>Contact:</b> First Name, Last Name, UC Email Address, Department ('+SLATE_DEPTS.length+' options)</p>' +
+        '<p><b>Before submitting:</b> Slate asks requesters to check with a coworker, Associate Director, and/or Director first if the concern needs that review before a ticket goes to the CRM Team.</p>' +
+        '<p><b>Not a Slate issue — redirected instead:</b> myUC problems go to the IT helpdesk (helpdesk@ucumberlands.edu) rather than a Slate ticket; questions about a student’s Pre-Matriculation status in Workday go to Dr. Brandy Martin instead.</p>' +
+        '<p><b>Subject of Ticket ('+SLATE_SUBJECTS.length+' options):</b> '+SLATE_SUBJECTS.join(', ')+'</p>' +
+        '<p><b>Every ticket also asks:</b> a description of the reason for the ticket (free text) — this is the only issue-specific field for subjects not listed below.</p>' +
+        '<p><b>Some subjects ask for more, once selected:</b></p>' +
+        SLATE_BRANCHES.map(function(b){ return '<p style="margin-left:14px">&bull; <b>'+esc(b.subject)+':</b> '+esc(b.asks)+'</p>'; }).join('') +
+        '<p style="margin-top:10px"><i>Not shown to requesters — internal-only fields the CRM team uses after submission: who’s assigned to the ticket, ticket status, and ticket feedback.</i></p>' +
+      '</div></details>' +
+      '<div class="actions"><button type="button" class="btn btn-ghost" id="backBtn">&larr; Back</button><button type="button" class="btn btn-primary" id="slateContinue">Back to start</button></div>' +
+      '</div>';
+    main.innerHTML = html;
+    bindBack();
+    document.getElementById('slateContinue').addEventListener('click', goLanding);
+  }
+
+  // ---- PROJECT ----
+  function renderProjectBranch(){
+    var html = '<form id="screenForm"><div class="card">' +
+      screenHead('Project', 'Tell us about the project') +
+      choiceGroup('projType','Is this a new project, or an existing/recurring one?', ['New project','Existing / recurring project']) +
+      cond('condRecurringFields','Conditional — shown because this is an existing/recurring project',
+        selectInput('recurringWhich','Which one is it? (optional)', RECURRING, false) +
+        cond('condRecurringOther','Conditional — shown because “Other” is selected above',
+          textInput('recurringWhichOther','Please specify which recurring project','', null, false), true) +
+        textareaInput('recurringDiff','Anything different from last time? (optional)','e.g. “No, same as last year”')
+      , true) +
+      textareaInput('projDesc','Tell us about your project — the more detail, the better','“We need a tri-fold brochure promoting the new Nursing transfer pathway. Audience is prospective transfer students; tone should be warm and informative; needs program highlights, a few student quotes, and a clear call-to-action to apply.”', true) +
+      '<p class="hint">A richer description — purpose, audience, tone, must-haves — helps us design something that actually fits the first time.</p>' +
+      choiceGroup('approvedCopy','Do you already have a final, approved copy?', ['Yes, it’s approved','No, I need help']) +
+      '<p class="hint">This tells our office whether there’s written text on the final product (e.g. headlines, body copy, captions) and whether that text has already been approved, or still needs to be written or reviewed by someone here.</p>' +
+      cond('condWordCount','Conditional — shown because copy is not yet approved',
+        textInput('wordCount','Estimated word count / scope','Approx. 150 words'), true) +
+      textInput('approver','Who gives final approval on this project?','Pete Patriot', null, true) +
+      cond('condApproveCheck','Conditional — shown because copy is already approved',
+        '<label class="checkline"><input type="checkbox" id="approveConfirm"> I confirm this copy has been approved by the person named above.</label>', true) +
+      textInput('attachLink','Attachment link (OneDrive, etc. — optional)','https://ucumberlands-my.sharepoint.com/…') +
+      cond('condAttachType','Conditional — shown because a link was entered',
+        selectInput('attachType','What does this attachment contain?', ['Final approved copy','Reference or inspiration only','Draft for review']), true) +
+      choiceGroup('willRecur','Do you expect this to become a recurring/yearly project?', ['Yes','No']) +
+
+      sectionLabel('Printing') +
+      choiceGroup('needsPrint','Does this need to be printed?', ['Yes','No']) +
+      cond('condPrintDetails','Conditional — shown because printing is needed',
+        selectInput('printItem','What are you printing?', PRINT_ITEMS, false) +
+        '<div class="note-box" id="printRecommendation" style="display:none"></div>' +
+        choiceGroup('printPaperChoice','Paper to use', ['Use the recommended paper above','I’d like to request something different'], false) +
+        cond('condPrintCustom','Conditional — shown because a different paper was requested',
+          textInput('printCustomSpec','What paper, format, or size would you like instead?','e.g. 100lb Gloss Cover, 9x12') +
+          '<p class="hint">We recommend sticking with the standard above — it keeps cost and turnaround predictable — but let us know if you have a reason to deviate.</p>', true) +
+        textInput('printQty','How many copies would you like?','250','number', false)
+      , true) +
+
+      actionsRow(true,'Continue to review') +
+      '</div></form>';
+    main.innerHTML = html;
+    bindBack();
+
+    wireChoiceGroup('projType', function(v){
+      document.getElementById('condRecurringFields').hidden = v !== 'Existing / recurring project';
+    });
+
+    var recurringSelect = document.getElementById('recurringWhich');
+    recurringSelect.addEventListener('change', function(){
+      document.getElementById('condRecurringOther').hidden = recurringSelect.value !== 'Other';
+    });
+
+    wireChoiceGroup('approvedCopy', function(v){
+      var no = v.indexOf('No') === 0;
+      document.getElementById('condWordCount').hidden = !no;
+      document.getElementById('condApproveCheck').hidden = no;
+    });
+    wireChoiceGroup('willRecur');
+
+    var attachInput = document.getElementById('attachLink');
+    attachInput.addEventListener('input', function(){
+      document.getElementById('condAttachType').hidden = attachInput.value.trim().length === 0;
+    });
+
+    wireChoiceGroup('needsPrint', function(v){
+      document.getElementById('condPrintDetails').hidden = v !== 'Yes';
+    });
+
+    var printItemSelect = document.getElementById('printItem');
+    printItemSelect.addEventListener('change', function(){
+      var rec = PRINT_PAPER_MAP[printItemSelect.value];
+      var box = document.getElementById('printRecommendation');
+      if (rec){
+        box.style.display = 'block';
+        box.textContent = 'Recommended paper: ' + rec;
+      } else {
+        box.style.display = 'block';
+        box.textContent = 'No standard recommendation for this item — tell us what you need below.';
+      }
+    });
+
+    wireChoiceGroup('printPaperChoice', function(v){
+      document.getElementById('condPrintCustom').hidden = v !== 'I’d like to request something different';
+    });
+
+    document.getElementById('screenForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var projType = getChoiceValue('projType');
+      if (!projType){ toast('Answer the new/existing question to continue'); return; }
+
+      var recurringWhich = recurringSelect.value;
+      if (recurringWhich === 'Other' && !document.getElementById('recurringWhichOther').value.trim()){
+        toast('Tell us which recurring project this is');
+        return;
+      }
+
+      var approved = getChoiceValue('approvedCopy');
+      if (!approved){ toast('Answer the copy question to continue'); return; }
+
+      var needsPrint = getChoiceValue('needsPrint');
+      if (!needsPrint){ toast('Let us know if this needs to be printed'); return; }
+      if (needsPrint === 'Yes'){
+        if (!printItemSelect.value){ toast('Select what you’re printing'); return; }
+        if (!document.getElementById('printQty').value){ toast('Enter how many copies you’d like'); return; }
+        var paperChoice = getChoiceValue('printPaperChoice');
+        if (!paperChoice){ toast('Let us know whether to use the recommended paper or something different'); return; }
+        if (paperChoice.indexOf('different') !== -1 && !document.getElementById('printCustomSpec').value.trim()){
+          toast('Tell us what paper/format/size you’d like instead'); return;
+        }
+      }
+
+      record('New or existing?', projType);
+      if (recurringWhich){
+        record('Recurring project', recurringWhich);
+        if (recurringWhich === 'Other'){
+          record('Recurring project (other)', document.getElementById('recurringWhichOther').value);
+        }
+      }
+      if (document.getElementById('recurringDiff').value.trim()){
+        record('Anything different?', document.getElementById('recurringDiff').value);
+      }
+      record('Description', document.getElementById('projDesc').value);
+      record('Approved copy?', approved);
+      if (approved.indexOf('No')===0){
+        record('Estimated word count', document.getElementById('wordCount').value || '—');
+      }
+      record('Final approver', document.getElementById('approver').value);
+      if (approved.indexOf('Yes')===0){
+        record('Approval confirmed', document.getElementById('approveConfirm').checked ? 'Yes' : 'Not checked');
+      }
+      record('Attachment', document.getElementById('attachLink').value || 'None provided');
+      if (document.getElementById('attachLink').value.trim()){
+        record('Attachment contains', document.getElementById('attachType').value || '—');
+      }
+      var recur = getChoiceValue('willRecur');
+      record('Expected to recur?', recur || '—');
+
+      record('Needs printing?', needsPrint);
+      if (needsPrint === 'Yes'){
+        var printItem = printItemSelect.value;
+        record('Print item', printItem);
+        record('Recommended paper', PRINT_PAPER_MAP[printItem] || '—');
+        var printPaperChoice = getChoiceValue('printPaperChoice');
+        record('Paper to use', printPaperChoice);
+        if (printPaperChoice.indexOf('different') !== -1){
+          record('Requested paper/format/size', document.getElementById('printCustomSpec').value);
+        }
+        record('Copies needed', document.getElementById('printQty').value);
+      }
+
+      go('review');
+    });
+  }
+
+  // ---- MEDIA ----
+  function renderMediaBranch(){
+    var html = '<form id="screenForm"><div class="card">' +
+      screenHead('Media', 'What type of media do you need?') +
+      choiceGroup('mediaType','Choose one', ['Photo','Video','Social Media']) +
+      actionsRow(true) +
+      '</div></form>';
+    main.innerHTML = html;
+    bindBack();
+    wireChoiceGroup('mediaType');
+    document.getElementById('screenForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = getChoiceValue('mediaType');
+      if (!v){ toast('Pick one to continue'); return; }
+      record('Media type', v);
+      go(v === 'Photo' ? 'media-photo-branch' : v === 'Video' ? 'media-video' : 'media-social');
+    });
+  }
+
+  function renderMediaPhotoBranch(){
+    var html = '<form id="screenForm"><div class="card">' +
+      screenHead('Media — Photo', 'What kind of photography do you need?') +
+      choiceGroup('photoType','Choose one', ['Headshot','Event photography','Marketing/Campaign photos']) +
+      actionsRow(true) +
+      '</div></form>';
+    main.innerHTML = html;
+    bindBack();
+    wireChoiceGroup('photoType');
+    document.getElementById('screenForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = getChoiceValue('photoType');
+      if (!v){ toast('Pick one to continue'); return; }
+      record('Photography type', v);
+      go(v === 'Headshot' ? 'media-headshot' : v === 'Event photography' ? 'media-event' : 'media-marketing');
+    });
+  }
+
+  function renderMediaMarketing(){
+    var html = '<form id="screenForm"><div class="card">' +
+      screenHead('Media — Marketing/Campaign Photos', 'Tell us about the photos you need', 'For general marketing or campaign photography not tied to a single event or headshot. Based on our photographer’s request guidelines — the more specific you are here, the fewer follow-up questions we’ll need to ask.') +
+      '<div class="note-box"><b>Tip from our photographer:</b> consolidate everything you need for this project into one request rather than several separate ones, and designate one person to coordinate selections — this avoids duplicate work and version confusion.</div>' +
+      checklistField('mpPurpose','What will these photos be used for?', ['Website','Social media','Brochure','Advertising','Email','Presentation','Signage','Publication','Other'], true) +
+      cond('condMpPurposeOther','Conditional — shown because “Other” is selected above',
+        textInput('mpPurposeOther','Please specify','', null, false), true) +
+      textareaInput('mpSubject','Describe what you want to see (be specific about the subject)','“Students interacting with a professor in a science lab” rather than “academic photos”', true) +
+      checklistField('mpMessage','What message are you trying to communicate?', ['Student life','Academic quality','Athletics','Community','Tradition','Career preparation','Campus beauty','Diversity of experiences','Other'], true) +
+      cond('condMpMessageOther','Conditional — shown because “Other” is selected above',
+        textInput('mpMessageOther','Please specify','', null, false), true) +
+      checklistField('mpAudience','Who is the audience?', ['Prospective students','Current students','Parents','Alumni','Donors','Employees','General public','Other'], true) +
+      cond('condMpAudienceOther','Conditional — shown because “Other” is selected above',
+        textInput('mpAudienceOther','Please specify','', null, false), true) +
+      checklistField('mpFormat','What size, orientation, or format do you need?', ['Horizontal / landscape','Vertical / portrait','Square','4:5 Instagram post','9:16 Story/Reel','High-resolution for print','Not sure — need guidance','Other'], true) +
+      cond('condMpFormatOther','Conditional — shown because “Other” is selected above',
+        textInput('mpFormatOther','Please specify','', null, false), true) +
+      textInput('mpQuantity','Approximately how many images do you need?','10–15','number', true) +
+      textareaInput('mpPriority','If you need multiple images, which use is the highest priority? (optional)','Website hero image is the top priority') +
+      choiceGroup('mpTextSpace','Will text, logos, or other graphics be placed over these photos?', ['Yes','No']) +
+      cond('condMpTextWhere','Conditional — shown because text/graphics will overlap the photo',
+        textInput('mpTextWhere','Where will that be placed?','Bottom-left third, with a headline over the sky'), true) +
+      textInput('mpLaunchDate','What is the project’s final publication or launch date?','','date', true) +
+      choiceGroup('mpUsageRights','Will these photos be used in paid advertising or external publications?', ['Yes','No','Not sure']) +
+      textInput('mpCoordinator','If someone other than you should coordinate this request, who? (optional)','') +
+      actionsRow(true,'Continue to review') +
+      '</div></form>';
+    main.innerHTML = html;
+    bindBack();
+    wireChoiceGroup('mpTextSpace', function(v){
+      document.getElementById('condMpTextWhere').hidden = v !== 'Yes';
+    });
+    wireChoiceGroup('mpUsageRights');
+    wireOtherToggle('mpPurpose','condMpPurposeOther');
+    wireOtherToggle('mpMessage','condMpMessageOther');
+    wireOtherToggle('mpAudience','condMpAudienceOther');
+    wireOtherToggle('mpFormat','condMpFormatOther');
+    document.getElementById('screenForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var purpose = getChecklistValues('mpPurpose');
+      var message = getChecklistValues('mpMessage');
+      var audience = getChecklistValues('mpAudience');
+      var format = getChecklistValues('mpFormat');
+      var textSpace = getChoiceValue('mpTextSpace');
+      var usageRights = getChoiceValue('mpUsageRights');
+      if (!purpose.length){ toast('Select at least one use for these photos'); return; }
+      if (!message.length){ toast('Select at least one message these photos should communicate'); return; }
+      if (!audience.length){ toast('Select at least one audience'); return; }
+      if (!format.length){ toast('Select at least one size/format'); return; }
+      if (!textSpace){ toast('Answer the text/graphics placement question'); return; }
+      if (!usageRights){ toast('Answer the usage rights question'); return; }
+      if (purpose.indexOf('Other') !== -1 && !document.getElementById('mpPurposeOther').value.trim()){ toast('Tell us what “Other” means for photo use'); return; }
+      if (message.indexOf('Other') !== -1 && !document.getElementById('mpMessageOther').value.trim()){ toast('Tell us what “Other” message means'); return; }
+      if (audience.indexOf('Other') !== -1 && !document.getElementById('mpAudienceOther').value.trim()){ toast('Tell us what “Other” audience means'); return; }
+      if (format.indexOf('Other') !== -1 && !document.getElementById('mpFormatOther').value.trim()){ toast('Tell us what “Other” format means'); return; }
+
+      record('Photos used for', purpose.join(', '));
+      if (purpose.indexOf('Other') !== -1){
+        record('Photos used for (other)', document.getElementById('mpPurposeOther').value);
+      }
+      record('Subject description', document.getElementById('mpSubject').value);
+      record('Message to communicate', message.join(', '));
+      if (message.indexOf('Other') !== -1){
+        record('Message to communicate (other)', document.getElementById('mpMessageOther').value);
+      }
+      record('Audience', audience.join(', '));
+      if (audience.indexOf('Other') !== -1){
+        record('Audience (other)', document.getElementById('mpAudienceOther').value);
+      }
+      record('Size/format needed', format.join(', '));
+      if (format.indexOf('Other') !== -1){
+        record('Size/format needed (other)', document.getElementById('mpFormatOther').value);
+      }
+      record('Approx. quantity', document.getElementById('mpQuantity').value);
+      record('Priority (if multiple)', document.getElementById('mpPriority').value || '—');
+      record('Text/graphics over photo?', textSpace);
+      if (textSpace === 'Yes'){
+        record('Where text/graphics go', document.getElementById('mpTextWhere').value || '—');
+      }
+      record('Final publication/launch date', document.getElementById('mpLaunchDate').value || '—');
+      record('Used in paid ads or external publications?', usageRights);
+      record('Request coordinator', document.getElementById('mpCoordinator').value || '— (same as requester)');
+      go('review');
+    });
+  }
+
+  function renderMediaHeadshot(){
+    var html = '<form id="screenForm"><div class="card">' +
+      screenHead('Media — Headshot', 'Headshot details') +
+      '<div class="field"><a class="btn" href="https://bookings.cloud.microsoft/book/DirectoryHeadshots@cumber.onmicrosoft.com/?ismsaljsauthenabled=true" target="_blank" rel="noopener noreferrer">Book a headshot session &#8599;</a></div>' +
+      '<p class="hint">Opens the headshot booking page in a new tab. Fill in the details below too.</p>' +
+      textInput('hsWho','Who is the headshot for?','Pete Patriot', null, true) +
+      textInput('hsWhen','Preferred date, time, and location','Oct. 20, 2 p.m., Boswell Campus Center', null, true) +
+      textInput('hsUse','What will this be used for?','Faculty directory and website bio') +
+      actionsRow(true,'Continue to review') +
+      '</div></form>';
+    main.innerHTML = html;
+    bindBack();
+    document.getElementById('screenForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      record('Headshot for', document.getElementById('hsWho').value);
+      record('Date/time/location', document.getElementById('hsWhen').value);
+      record('Used for', document.getElementById('hsUse').value || '—');
+      go('review');
+    });
+  }
+
+  function renderMediaEvent(){
+    var html = '<form id="screenForm"><div class="card">' +
+      screenHead('Media — Event Photography', 'Event coverage details') +
+      textInput('epName','Event name','Homecoming Tailgate', null, true) +
+      textInput('epWhen','Event date, time, and location','Oct. 18, 11 a.m., Patriots Stadium', null, true) +
+      textInput('epAttend','Expected number of attendees','~300') +
+      textareaInput('epPriority','What should the photographer prioritize?','Candid crowd shots and a few posed group photos') +
+      actionsRow(true,'Continue to review') +
+      '</div></form>';
+    main.innerHTML = html;
+    bindBack();
+    document.getElementById('screenForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      record('Event', document.getElementById('epName').value);
+      record('Date/time/location', document.getElementById('epWhen').value);
+      record('Expected attendees', document.getElementById('epAttend').value || '—');
+      record('Coverage priority', document.getElementById('epPriority').value || '—');
+      go('review');
+    });
+  }
+
+  function renderMediaVideo(){
+    var html = '<form id="screenForm"><div class="card">' +
+      screenHead('Media — Video', 'Video details') +
+      textareaInput('vidDesc','Briefly describe the video you need','60-second recap video of Homecoming weekend', true) +
+      textInput('vidUse','Where will this video be used?','Instagram and the website homepage') +
+      choiceGroup('vidScript','Do you already have a script or interview list?', ['Yes','No']) +
+      textInput('vidShoot','Shoot date, time, and location (if applicable)','Oct. 18, all day, campus-wide') +
+      actionsRow(true,'Continue to review') +
+      '</div></form>';
+    main.innerHTML = html;
+    bindBack();
+    wireChoiceGroup('vidScript');
+    document.getElementById('screenForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      record('Video description', document.getElementById('vidDesc').value);
+      record('Where used', document.getElementById('vidUse').value || '—');
+      record('Script/interview list ready?', getChoiceValue('vidScript') || '—');
+      record('Shoot date/time/location', document.getElementById('vidShoot').value || '—');
+      go('review');
+    });
+  }
+
+  function renderMediaSocial(){
+    var html = '<form id="screenForm"><div class="card">' +
+      screenHead('Media — Social Media', 'Social media request details', 'For standalone social content or campaigns not tied to a specific event — event-related social promotion is requested under the Event branch instead.') +
+      choiceGroup('smSupport','What kind of support do you need?', ['Content only — I’ll post it myself','Please post this on an official university account']) +
+      cond('condSmAccount','Conditional — shown because you asked us to post it',
+        textInput('smAccount','Which official account should this go on?','e.g. @UCumberlands main Instagram'), true) +
+      checklistField('smPlatform','Which platform(s) is this for?', ['Instagram','Facebook','TikTok','X (Twitter)','LinkedIn','YouTube','Other'], true) +
+      cond('condSmPlatformOther','Conditional — shown because “Other” platform is selected above',
+        textInput('smPlatformOther','Which platform?','', null, false), true) +
+      textareaInput('smContent','What’s the content about?','New nursing scholarship announcement — key message and any details to include', true) +
+      textInput('smGoal','What’s the goal of this post?','Drive applications to the new scholarship') +
+      textInput('smDate','Desired post date','', 'date', true) +
+      textInput('smAssets','Existing assets or draft copy to share? (optional link)','https://ucumberlands-my.sharepoint.com/…') +
+      textareaInput('smNotes','Anything else we should know? (optional)','') +
+      actionsRow(true,'Continue to review') +
+      '</div></form>';
+    main.innerHTML = html;
+    bindBack();
+    wireChoiceGroup('smSupport', function(v){
+      document.getElementById('condSmAccount').hidden = v.indexOf('post this') === -1;
+    });
+    wireOtherToggle('smPlatform','condSmPlatformOther');
+    document.getElementById('screenForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var support = getChoiceValue('smSupport');
+      if (!support){ toast('Answer the support question to continue'); return; }
+      var platforms = Array.prototype.slice.call(document.querySelectorAll('input[name="smPlatform"]:checked')).map(function(el){ return el.value; });
+      if (platforms.length === 0){ toast('Pick at least one platform'); return; }
+      if (platforms.indexOf('Other') !== -1 && !document.getElementById('smPlatformOther').value.trim()){ toast('Tell us which platform “Other” refers to'); return; }
+      record('Support needed', support);
+      if (support.indexOf('post this') !== -1){
+        record('Which account', document.getElementById('smAccount').value || '—');
+      }
+      record('Platform(s)', platforms.join(', '));
+      if (platforms.indexOf('Other') !== -1){
+        record('Platform(s) (other)', document.getElementById('smPlatformOther').value);
+      }
+      record('Content about', document.getElementById('smContent').value);
+      record('Goal', document.getElementById('smGoal').value || '—');
+      record('Desired post date', document.getElementById('smDate').value || '—');
+      record('Existing assets', document.getElementById('smAssets').value || 'None provided');
+      record('Additional notes', document.getElementById('smNotes').value || '—');
+      go('review');
+    });
+  }
+
+  // ---- STORY ----
+  function renderStory(){
+    var html = '<form id="screenForm"><div class="card">' +
+      screenHead('Story', 'Pitch us the story') +
+      textareaInput('stAbout','What’s the story about?','Alumna named to a national 30 Under 30 list', true) +
+      textInput('stWho','Who is the subject or main source?','Pete Patriot, class of ’12, now CEO of —') +
+      textInput('stWhy','Why is this timely right now?','Announcement goes public next Monday') +
+      textInput('stWhere','Where should this run?','Website news and alumni magazine') +
+      choiceGroup('stMaterials','Do you already have quotes, data, or background material gathered?', ['Yes','No']) +
+      textInput('stDeadline','Is there a hard publish date? If so, when?','Sept. 29') +
+      actionsRow(true,'Continue to review') +
+      '</div></form>';
+    main.innerHTML = html;
+    bindBack();
+    wireChoiceGroup('stMaterials');
+    document.getElementById('screenForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      record('Story about', document.getElementById('stAbout').value);
+      record('Subject/source', document.getElementById('stWho').value || '—');
+      record('Why timely', document.getElementById('stWhy').value || '—');
+      record('Where it runs', document.getElementById('stWhere').value || '—');
+      record('Materials on hand?', getChoiceValue('stMaterials') || '—');
+      record('Publish date', document.getElementById('stDeadline').value || '—');
+      go('review');
+    });
+  }
+
+  // ---- EVENT ----
+  function renderEvent(){
+    var html = '<form id="screenForm"><div class="card">' +
+      screenHead('Event', 'Tell us about the event') +
+      '<div class="note-box build-note">Open question for Gabrielle &amp; Shonda: this overlaps with Media → Event Photography. Try both branches and see which feels redundant.</div>' +
+      textInput('evName','Event name','Nursing Pinning Ceremony', null, true) +
+      textInput('evWhen','Event date(s), time, and location','Dec. 12, 6 p.m., Gatliff Chapel', null, true) +
+      selectInput('evSupport','What kind of support do you need?', ['Flyer/poster','Signage','Digital promotion','Printed program','Other'], true) +
+      textInput('evAudience','Who is the target audience?','Nursing students, families, faculty') +
+      choiceGroup('evPhoto','Do you also need event photography?', ['Yes','No']) +
+      actionsRow(true,'Continue to review') +
+      '</div></form>';
+    main.innerHTML = html;
+    bindBack();
+    wireChoiceGroup('evPhoto');
+    document.getElementById('screenForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      record('Event name', document.getElementById('evName').value);
+      record('Date/time/location', document.getElementById('evWhen').value);
+      record('Support needed', document.getElementById('evSupport').value || '—');
+      record('Audience', document.getElementById('evAudience').value || '—');
+      record('Also needs photography?', getChoiceValue('evPhoto') || '—');
+      go('review');
+    });
+  }
+
+  // ---- STATIONARY ----
+  function renderStationary(){
+    var html = '<form id="screenForm"><div class="card">' +
+      screenHead('Stationery', 'What do you need printed?', 'Tell us exactly what should appear on it. We print it the way you enter it here, so check spelling and numbers.') +
+      selectInput('stnType','What type of item do you need?', ['Business cards','Letterhead','Envelopes','Other'], true) +
+      textInput('stnFor','Who is this being ordered for?','Pete Patriot', null, true) +
+      textInput('stnTitle','Job title','Mascot', null, true) +
+      textInput('stnOfficePhone','Office phone','606.539.4241','tel', true) +
+      '<p class="hint" id="stnOfficePhoneHint" hidden>Filled in from your info. Change it if this order is for someone else.</p>' +
+      textInput('stnPersonalPhone','Personal or cell phone (optional)','606.555.0123','tel') +
+      textInput('stnLocation','Address, building, or office location','Boswell Campus Center, room 215', null, true) +
+      textInput('stnQty','Quantity needed','500','number') +
+      choiceGroup('stnReprint','Is this a reprint of an existing design, or does it need updates?', ['Reprint, no changes','Needs updates']) +
+      cond('condStnChange','Conditional — shown because it needs updates',
+        textareaInput('stnChange','What needs to change?','New title and phone extension'), true) +
+      actionsRow(true,'Continue to review') +
+      '</div></form>';
+    main.innerHTML = html;
+    bindBack();
+    wireChoiceGroup('stnReprint', function(v){
+      document.getElementById('condStnChange').hidden = v !== 'Needs updates';
+    });
+
+    // Office phone starts with the number they gave on "Your info"; they can change it.
+    var contactPhone = ((state.saved.contact || []).filter(function(v){ return v.id === 'phone'; })[0] || {}).value || '';
+    var officePhone = document.getElementById('stnOfficePhone');
+    if (contactPhone && !officePhone.value){
+      officePhone.value = contactPhone;
+      document.getElementById('stnOfficePhoneHint').hidden = false;
+    }
+    document.getElementById('screenForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var reprint = getChoiceValue('stnReprint');
+      if (!reprint){ toast('Answer the reprint question to continue'); return; }
+      record('Item type', document.getElementById('stnType').value || '—');
+      record('Ordered for', document.getElementById('stnFor').value);
+      record('Job title', document.getElementById('stnTitle').value);
+      record('Office phone', document.getElementById('stnOfficePhone').value);
+      if (document.getElementById('stnPersonalPhone').value.trim()){
+        record('Personal/cell phone', document.getElementById('stnPersonalPhone').value);
+      }
+      record('Address/location', document.getElementById('stnLocation').value);
+      record('Quantity', document.getElementById('stnQty').value || '—');
+      record('Reprint or update?', reprint);
+      if (reprint === 'Needs updates'){
+        record('What changes', document.getElementById('stnChange').value || '—');
+      }
+      go('review');
+    });
+  }
+
+  // ---- NAMETAG ----
+  function renderNametag(){
+    var html = '<form id="screenForm"><div class="card">' +
+      screenHead('Nametag', 'Nametag details', 'Name is filled in from your contact info — change it if this nametag is for someone else.') +
+      textInput('ntName','Name to print','Pete Patriot', null, true) +
+      textInput('ntJobTitle','Job title','Admissions Counselor', null, true) +
+      textInput('ntDept','Department','Admissions', null, true) +
+      choiceGroup('ntNewHire','Have you been hired in the last 3 months?', ['Yes','No']) +
+      textInput('ntQty','Quantity needed','1','number') +
+      selectInput('ntStyle','Nametag style/holder', ['Magnetic backing'], true) +
+      choiceGroup('ntNew','New nametag, or replacement/reprint?', ['New','Replacement/reprint']) +
+      actionsRow(true,'Continue to review') +
+      '</div></form>';
+    main.innerHTML = html;
+    bindBack();
+    wireChoiceGroup('ntNew');
+    wireChoiceGroup('ntNewHire');
+
+    var nameInput = document.getElementById('ntName');
+    var nameEditedManually = false;
+    nameInput.addEventListener('input', function(){
+      nameEditedManually = true;
+    });
+    if (!nameEditedManually){
+      var suggested = ((state.firstName||'') + ' ' + (state.lastName||'')).trim();
+      if (suggested) nameInput.value = suggested;
+    }
+
+    document.getElementById('screenForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      record('Name to print', document.getElementById('ntName').value);
+      record('Job title', document.getElementById('ntJobTitle').value || '—');
+      record('Department', document.getElementById('ntDept').value || '—');
+      record('Hired in the last 3 months?', getChoiceValue('ntNewHire') || '—');
+      record('Quantity', document.getElementById('ntQty').value || '—');
+      record('Style', document.getElementById('ntStyle').value || '—');
+      record('New or replacement?', getChoiceValue('ntNew') || '—');
+      go('review');
+    });
+  }
+
+  // ---- MAILING ----
+  function renderMailing(){
+    var html = '<form id="screenForm"><div class="card">' +
+      screenHead('Mailing', 'Tell us about the mailing', 'Covers postcards, letters, payment requests, and other physical mail, including design and print if you need them.') +
+      '<div class="note-box build-note">Fields below match Tammy Kissick’s mailing intake sheet.</div>' +
+      choiceGroup('mailFreq','Is this a one-time or recurring/standing mailing?', ['One-time','Recurring / standing']) +
+      cond('condMailRecur','Conditional — shown because this is recurring',
+        textInput('mailRecurName','What is this recurring mailing called?','Monthly Financial Aid Disbursement Letter') +
+        selectInput('mailRecurFreq','How often does it go out?', ['Weekly','Monthly','Quarterly','Other']), true) +
+
+      sectionLabel('Project Information') +
+      textInput('mailName','Project/Mailing Name','FAFSA Deadline Reminder Postcard', null, true) +
+      textareaInput('mailPurpose','Purpose','Remind unfiled students of the FAFSA priority deadline', true) +
+      textInput('mailCount','Estimated quantity','450','number', true) +
+      textInput('mailInHome','Required in-home date (if different from the date needed you gave earlier)','','date') +
+      selectInput('mailType','Mailing type', ['Letter/#10 Envelope','Postcard','Newsletter','Finished Size (specify)','Other'], true) +
+      cond('condMailSize','Conditional — shown because you selected Finished Size',
+        textInput('mailSizeSpec','Finished size (dimensions)','6" x 9"'), true) +
+      cond('condMailTypeOther','Conditional — shown because you selected Other',
+        textInput('mailTypeOther','Please describe',''), true) +
+
+      sectionLabel('Services Needed') +
+      checklistField('mailServices','Select everything you need help with', ['Design/Layout','Printing','Folding/Cutting','Collating','Stuffing/Inserting','Addressing','Mailing List Processing','Postage/Mail Preparation','Delivery to PO','Other'], true) +
+      cond('condMailPrintSpecs','Conditional — shown because Printing is selected above',
+        choiceGroup('mailSides','Single or double sided?', ['Single Sided','Double Sided'], false) +
+        textInput('mailStock','Paper stock','80lb Gloss Text') +
+        choiceGroup('mailColor','Color', ['Black and White','Full Color','Color on Front/Black on Back'], false), true) +
+
+      sectionLabel('Mailing List') +
+      textInput('mailListFrom','Who provided the mailing list?','Financial Aid Office', null, true) +
+      textInput('mailList','Link to your recipient list','https://ucumberlands-my.sharepoint.com/…', null, true) +
+      checklistField('mailListStatus','List status (check all that apply)', ['List is final','Needs cleanup / duplicate removal','Needs address processing','Needs personalized / variable data']) +
+      '<div class="note-box">Please provide the list as an Excel file with separate columns for first name, last name, city, state, and zip code.</div>' +
+
+      sectionLabel('Materials') +
+      selectInput('mailFileFormat','Preferred file format for final artwork', ['PDF','InDesign Packaged','Other'], true) +
+      choiceGroup('mailEnvelopes','Envelopes', ['I’ll provide envelopes','I need envelopes provided']) +
+      choiceGroup('mailInserts','Do you need additional inserts (e.g. BRE, memo cards)?', ['Yes','No']) +
+      cond('condMailInserts','Conditional — shown because inserts are needed',
+        textInput('mailInsertsDetail','Describe the insert(s) needed','Business reply envelope (BRE)'), true) +
+      textInput('mailFilesReady','Date all files/materials will be available','','date', true) +
+
+      sectionLabel('Mail Class & Approval') +
+      selectInput('mailClass','Mail class needed', ['First Class','Marketing Mail Non-Profit (over 200 pieces)','Other'], true) +
+      textareaInput('mailSpecial','Special instructions (optional)','e.g. needs a return receipt, contains confidential financial documents') +
+      textInput('mailApprover','Department approver','Pete Patriot', null, true) +
+
+      actionsRow(true,'Continue to review') +
+      '</div></form>';
+    main.innerHTML = html;
+    bindBack();
+
+    wireChoiceGroup('mailFreq', function(v){
+      document.getElementById('condMailRecur').hidden = v !== 'Recurring / standing';
+    });
+
+    var typeSelect = document.getElementById('mailType');
+    typeSelect.addEventListener('change', function(){
+      document.getElementById('condMailSize').hidden = typeSelect.value !== 'Finished Size (specify)';
+      document.getElementById('condMailTypeOther').hidden = typeSelect.value !== 'Other';
+    });
+
+    var printCheckbox = document.querySelector('input[name="mailServices"][value="Printing"]');
+    printCheckbox.addEventListener('change', function(){
+      document.getElementById('condMailPrintSpecs').hidden = !printCheckbox.checked;
+    });
+    wireChoiceGroup('mailSides');
+    wireChoiceGroup('mailColor');
+    wireChoiceGroup('mailEnvelopes');
+    wireChoiceGroup('mailInserts', function(v){
+      document.getElementById('condMailInserts').hidden = v !== 'Yes';
+    });
+
+    document.getElementById('screenForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var freq = getChoiceValue('mailFreq');
+      if (!freq){ toast('Answer the recurring question to continue'); return; }
+      var services = getChecklistValues('mailServices');
+      if (services.length === 0){ toast('Pick at least one service needed'); return; }
+      var envelopes = getChoiceValue('mailEnvelopes');
+      var inserts = getChoiceValue('mailInserts');
+      if (!envelopes || !inserts){ toast('Answer the envelopes and inserts questions to continue'); return; }
+      if (services.indexOf('Printing') !== -1 && (!getChoiceValue('mailSides') || !getChoiceValue('mailColor'))){
+        toast('Fill in the printing details (sides and color)'); return;
+      }
+
+      record('One-time or recurring?', freq);
+      if (freq === 'Recurring / standing'){
+        record('Recurring mailing name', document.getElementById('mailRecurName').value || '—');
+        record('Frequency', document.getElementById('mailRecurFreq').value || '—');
+      }
+      record('Project/Mailing name', document.getElementById('mailName').value);
+      record('Purpose', document.getElementById('mailPurpose').value);
+      record('Estimated quantity', document.getElementById('mailCount').value);
+      record('Required in-home date', document.getElementById('mailInHome').value || '—');
+      var mailType = typeSelect.value;
+      record('Mailing type', mailType || '—');
+      if (mailType === 'Finished Size (specify)'){
+        record('Finished size', document.getElementById('mailSizeSpec').value || '—');
+      }
+      if (mailType === 'Other'){
+        record('Mailing type (other)', document.getElementById('mailTypeOther').value || '—');
+      }
+      record('Services needed', services.join(', '));
+      if (services.indexOf('Printing') !== -1){
+        record('Sides', getChoiceValue('mailSides') || '—');
+        record('Paper stock', document.getElementById('mailStock').value || '—');
+        record('Color', getChoiceValue('mailColor') || '—');
+      }
+      record('List provided by', document.getElementById('mailListFrom').value);
+      record('Recipient list', document.getElementById('mailList').value);
+      var listStatus = getChecklistValues('mailListStatus');
+      record('List status', listStatus.length ? listStatus.join(', ') : '—');
+      record('Preferred artwork file format', document.getElementById('mailFileFormat').value || '—');
+      record('Envelopes', envelopes);
+      record('Additional inserts needed?', inserts);
+      if (inserts === 'Yes'){
+        record('Insert details', document.getElementById('mailInsertsDetail').value || '—');
+      }
+      record('Files/materials available by', document.getElementById('mailFilesReady').value || '—');
+      record('Mail class', document.getElementById('mailClass').value || '—');
+      record('Special instructions', document.getElementById('mailSpecial').value || '—');
+      record('Department approver', document.getElementById('mailApprover').value);
+      go('review');
+    });
+  }
+
+  // ---- REVIEW ----
+  function renderReview(){
+    var items = state.trail.map(function(t){
+      var a = t.a ? fmtDate(t.a) : '';
+      return '<div class="review-item"><dt>'+esc(t.q)+'</dt><dd'+(a?'':' class="empty"')+'>'+esc(a || 'Not answered')+'</dd></div>';
+    }).join('');
+    var html = '<div class="card">' +
+      screenHead('Review', 'Check your request', 'Make sure everything reads clearly. To change an answer, go back. Your entries are saved.') +
+      '<dl class="review-list">' + items + '</dl>' +
+      '<div class="actions"><button type="button" class="btn btn-ghost" id="backBtn">&larr; Back</button>' +
+        '<button type="button" class="btn btn-primary" id="submitBtn">Submit request</button></div>' +
+      '</div>';
+    main.innerHTML = html;
+    bindBack();
+    document.getElementById('submitBtn').addEventListener('click', function(){
+      var btn = this;
+      var old = document.getElementById('submitError');
+      if (old) old.parentNode.removeChild(old);
+      var p = buildSubmission();
+      var text = 'Subject: ' + p.subject + '\n\n' + p.summary;
+      // Copy first (only works inside the click), in case the email app trims a long message.
+      try { navigator.clipboard.writeText(text).catch(function(){}); } catch (e) {}
+      var mailto = 'mailto:' + UCOMM_EMAIL + '?subject=' + encodeURIComponent(p.subject) + '&body=' + encodeURIComponent(p.summary);
+      window.__lastMailto = mailto;   // read by the automated tests
+      state.lastRequestText = text;
+      state.lastMailto = mailto;
+      window.location.href = mailto;
+      state.submitted = true;
+      renderDone();
+    });
+  }
+
+  // Everything the requester answered, as one readable list, plus a few fields Netlify can sort and reply on.
+  function contactValue(id){
+    var saved = state.saved.contact || [];
+    for (var i = 0; i < saved.length; i++) if (saved[i].id === id) return saved[i].value;
+    return '';
+  }
+  var UCOMM_EMAIL = 'ucwebmaster@ucumberlands.edu';
+  function buildSubmission(){
+    var catName = (CATEGORIES.filter(function(c){ return c.id === state.category; })[0] || {}).name || '';
+    var name = ((state.firstName || '') + ' ' + (state.lastName || '')).trim();
+    var dateNeeded = contactValue('dateneeded');
+    return {
+      'form-name': 'ucomm-request',
+      'bot-field': '',
+      'subject': 'UCOMM request: ' + catName + (name ? ' – ' + name : '') + (dateNeeded ? ' (needed ' + fmtDate(dateNeeded) + ')' : ''),
+      'name': name,
+      'email': contactValue('email'),
+      'request_type': catName,
+      'office': contactValue('office'),
+      'date_needed': dateNeeded,
+      'phone': contactValue('phone'),
+      'summary': state.trail.map(function(t){ return t.q + ': ' + (t.a ? fmtDate(t.a) : '—'); }).join('\n')
+    };
+  }
+
+  function renderDone(){
+    renderSteps();
+    var first = state.firstName ? ', ' + state.firstName : '';
+    main.innerHTML = '<div class="card">' +
+      '<div class="success-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+      screenHead('Almost done', 'Send the email to finish', 'Your email app opened with your request already filled in and addressed to UCOMM. Press Send there and you’re done. UCOMM will follow up by email.') +
+      '<div class="note-box">Email app didn’t open? Your request is copied. Paste it into a new email to <b>' + esc(UCOMM_EMAIL) + '</b>, or use the buttons below.</div>' +
+      '<div class="actions"><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" id="reopenMail" href="' + esc(state.lastMailto || '#') + '">Open email again</a><button type="button" class="btn" id="copyRequestBtn">Copy request</button></span><button type="button" class="btn btn-primary" id="newRequestBtn">Start a new request</button></div>' +
+      '</div>';
+    document.getElementById('newRequestBtn').addEventListener('click', goLanding);
+    document.getElementById('copyRequestBtn').addEventListener('click', function(){
+      var t = state.lastRequestText || '';
+      try { navigator.clipboard.writeText(t).then(function(){ notify('Request copied'); }, function(){ notify('Couldn’t copy automatically. Select the text in your email instead.'); }); }
+      catch (e) { notify('Couldn’t copy automatically.'); }
+    });
+    focusTitle();
+  }
+
+  function render(){
+    renderSteps();
+    renderTrail();
+    switch(state.screen){
+      case 'landing': renderLanding(); break;
+      case 'contact': renderContact(); break;
+      case 'slate': renderSlate(); break;
+      case 'project-branch': renderProjectBranch(); break;
+      case 'media-branch': renderMediaBranch(); break;
+      case 'media-photo-branch': renderMediaPhotoBranch(); break;
+      case 'media-headshot': renderMediaHeadshot(); break;
+      case 'media-event': renderMediaEvent(); break;
+      case 'media-marketing': renderMediaMarketing(); break;
+      case 'media-video': renderMediaVideo(); break;
+      case 'media-social': renderMediaSocial(); break;
+      case 'story': renderStory(); break;
+      case 'event': renderEvent(); break;
+      case 'stationary': renderStationary(); break;
+      case 'nametag': renderNametag(); break;
+      case 'mailing': renderMailing(); break;
+      case 'review': renderReview(); break;
+      default: renderLanding();
+    }
+    afterRender();
+    renderFeedbackContext();
+  }
+
+  // ---------- feedback panel ----------
+  var fbToggle = document.getElementById('fbToggle');
+  var fbPanel = document.getElementById('fbPanel');
+  var fbClose = document.getElementById('fbClose');
+  var fbAdd = document.getElementById('fbAdd');
+  var fbInput = document.getElementById('fbInput');
+  var fbList = document.getElementById('fbList');
+  var fbCount = document.getElementById('fbCount');
+  var fbBulk = document.getElementById('fbBulk');
+  var fbCopy = document.getElementById('fbCopy');
+  var fbClear = document.getElementById('fbClear');
+
+  function renderFeedbackContext(){
+    document.getElementById('fbScreenName').textContent = screenLabel();
+  }
+
+  function renderFeedbackList(){
+    fbCount.textContent = feedback.length ? '('+feedback.length+')' : '';
+    fbBulk.hidden = feedback.length === 0;
+    fbList.innerHTML = feedback.map(function(n, i){
+      return '<div class="fb-note"><span class="fb-note-screen">'+esc(n.screen)+'</span><div class="fb-note-row"><span>'+esc(n.text)+'</span><button data-i="'+i+'" class="fb-del">remove</button></div></div>';
+    }).join('');
+    fbList.querySelectorAll('.fb-del').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        feedback.splice(parseInt(btn.getAttribute('data-i'),10), 1);
+        saveFeedback();
+        renderFeedbackList();
+      });
+    });
+  }
+
+  fbToggle.addEventListener('click', function(){
+    fbPanel.hidden = !fbPanel.hidden;
+    if (!fbPanel.hidden) fbInput.focus();
+  });
+  fbClose.addEventListener('click', function(){ fbPanel.hidden = true; });
+  fbAdd.addEventListener('click', function(){
+    var v = fbInput.value.trim();
+    if (!v) return;
+    feedback.push({screen: screenLabel(), text: v});
+    saveFeedback();
+    fbInput.value = '';
+    renderFeedbackList();
+    notify('Note added');
+  });
+  fbClear.addEventListener('click', function(){
+    feedback = [];
+    saveFeedback();
+    renderFeedbackList();
+  });
+  fbCopy.addEventListener('click', function(){
+    var text = feedback.map(function(n){ return '['+n.screen+'] '+n.text; }).join('\n');
+    try {
+      navigator.clipboard.writeText(text).then(function(){ notify('Copied to clipboard'); }, function(){ notify('Couldn’t copy. Select the notes and copy them yourself.'); });
+    } catch(e){ notify('Couldn’t copy. Select the notes and copy them yourself.'); }
+  });
+
+  // Build notes: the "shown because…" flags and internal notes are for whoever builds the form, hidden by default.
+  var notesBtn = document.getElementById('notesBtn');
+  var notesOn = false;
+  notesOn = false;
+  function applyNotes(){
+    document.documentElement.setAttribute('data-notes', notesOn ? 'on' : 'off');
+    notesBtn.setAttribute('aria-pressed', notesOn ? 'true' : 'false');
+  }
+  notesBtn.addEventListener('click', function(){
+    notesOn = !notesOn;
+    try { localStorage.setItem('ucomm_build_notes', notesOn ? 'on' : 'off'); } catch(e){}
+    applyNotes();
+  });
+  applyNotes();
+
+  renderFeedbackList();
+  render();
+})();
+</script>
+
+
+
+
+</body>
+</html>
