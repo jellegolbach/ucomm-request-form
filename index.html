@@ -217,6 +217,53 @@
   .demo-banner{ background:var(--warn-soft); color:var(--warn); border-bottom:1px solid var(--border); }
   .demo-banner p{ max-width:880px; margin:0 auto; padding:10px 20px; font-size:0.92rem; line-height:1.4; }
   .demo-banner b{ font-weight:700; }
+  /* ---------- Stage 1 prototype: layout switcher (remove once a layout is chosen) ---------- */
+  .layout-switch{ max-width:760px; margin:12px auto 0; padding:0 max(16px, env(safe-area-inset-left, 0px)); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .layout-switch .ls-label{ font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-dim); margin-right:4px; }
+  .layout-switch button{ border:1px solid var(--input-border); background:var(--surface); color:var(--text); border-radius:99px; padding:6px 12px; font-size:0.88rem; font-weight:600; min-height:36px; }
+  .layout-switch button[aria-pressed="true"]{ background:var(--step-done); border-color:var(--step-done); color:var(--surface); }
+
+  /* One page and Overview replace the step tracker and chips with their own progress */
+  body[data-layout="page"] .steps, body[data-layout="page"] .trail,
+  body[data-layout="hub"] .steps, body[data-layout="hub"] .trail{ display:none; }
+
+  /* Completed-section summaries (One page and Overview) */
+  .sum-card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+  .sum-head{ display:flex; align-items:center; gap:10px; }
+  .sum-title{ font-weight:700; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.03em; margin:0; flex:1; min-width:0; }
+  .sum-check{ flex:none; width:22px; height:22px; border-radius:50%; background:var(--success-soft); color:var(--success); display:grid; place-items:center; }
+  .sum-check svg{ width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .sum-edit{ flex:none; background:none; border:1px solid transparent; color:var(--accent-text); font-weight:700; font-size:0.9rem; min-height:40px; padding:0 10px; border-radius:8px; text-decoration:underline; text-underline-offset:3px; }
+  .sum-edit:hover{ border-color:var(--border); }
+  .sum-list{ margin:8px 0 0 32px; padding:0; list-style:none; font-size:0.92rem; }
+  .sum-list li{ padding:2px 0; overflow-wrap:anywhere; }
+  .sum-list .k{ color:var(--text-dim); }
+  .sum-list .more{ color:var(--text-dim); font-style:italic; }
+  .page-active{ scroll-margin-top:12px; }
+
+  /* Overview hub */
+  .hub-sec{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:10px; }
+  .hub-sec.current{ border-color:var(--red); box-shadow:inset 0 0 0 1px var(--red); }
+  .hub-sec.locked{ background:transparent; border-style:dashed; color:var(--text-dim); }
+  .hub-sec .hub-n{ flex:none; width:26px; height:26px; border-radius:50%; border:2px solid currentColor; display:grid; place-items:center; font-weight:700; font-size:0.85rem; }
+  .hub-sec.current .hub-n{ background:var(--red); border-color:var(--red); color:var(--on-red); }
+  .hub-sec .hub-desc{ color:var(--text-dim); font-size:0.92rem; margin:6px 0 0 36px; }
+  .hub-sec .hub-go{ margin:12px 0 0 36px; }
+  .hub-sec .hub-inline{ margin-top:12px; }
+  .hub-sec .hub-inline .card{ border:0; padding:0; }
+  .hub-sec .sum-list{ margin-left:36px; }
+
+  /* Overview sheet: bottom sheet on phones, centered dialog on wider screens */
+  .sheet-backdrop{ position:fixed; inset:0; background:rgba(19,29,69,0.5); z-index:60; display:flex; align-items:flex-end; justify-content:center; }
+  .sheet{ background:var(--surface); width:100%; max-width:680px; max-height:94vh; max-height:94dvh; overflow-y:auto; overscroll-behavior:contain;
+    border-radius:16px 16px 0 0; padding:0 0 calc(16px + env(safe-area-inset-bottom, 0px)); box-shadow:0 -8px 30px rgba(19,29,69,0.25); }
+  @media (min-width:720px){ .sheet-backdrop{ align-items:center; } .sheet{ border-radius:16px; max-height:88vh; } }
+  .sheet-head{ position:sticky; top:0; z-index:1; background:var(--surface); display:flex; align-items:center; gap:10px; padding:10px 12px 10px 20px; border-bottom:1px solid var(--border); }
+  .sheet-head .sheet-sec{ flex:1; font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-dim); }
+  .sheet-close{ background:none; border:1px solid var(--border); color:var(--text); border-radius:8px; min-height:44px; padding:0 14px; font-weight:600; }
+  .sheet-body{ padding:20px 20px 0; }
+  .sheet-body .card{ border:0; padding:0; }
+  body.sheet-open{ overflow:hidden; }
   @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
@@ -237,6 +284,12 @@
   </div>
 </header>
 <div class="demo-banner" role="note"><p><b>Demo only.</b> This is a preview of a proposed UCOMM request form, not an official university system. Nothing you submit is sent anywhere.</p></div>
+<div class="layout-switch" role="group" aria-label="Prototype layout">
+  <span class="ls-label">Prototype layout</span>
+  <button type="button" data-layout="wizard">Step by step</button>
+  <button type="button" data-layout="page">One page</button>
+  <button type="button" data-layout="hub">Overview</button>
+</div>
 
 <div class="wrap">
   <ol class="steps" id="steps" aria-label="Progress"></ol>
@@ -352,6 +405,7 @@
     trail: [],       // {q, a} in order for breadcrumb + review
     history: [],      // {screen, trailLen} snapshots for Back
     saved: {},        // screen -> field values, so Back never wipes answers
+    screenTrailStart: 0, // trail length when the current screen was entered
     submitted: false
   };
 
@@ -365,7 +419,7 @@
     try { localStorage.setItem('ucomm_form_feedback', JSON.stringify(feedback)); } catch(e){}
   }
 
-  function screenLabel(){
+  function screenLabel(screen){
     var labels = {
       landing:'Landing question', contact:'Contact info', slate:'Slate redirect',
       'project-branch':'Project', 'media-branch':'Media — photo or video',
@@ -374,7 +428,7 @@
       'media-social':'Media — social media',
       story:'Story', event:'Event', stationary:'Stationery', nametag:'Nametag', mailing:'Mailing', review:'Review'
     };
-    return labels[state.screen] || state.screen;
+    return labels[screen || state.screen] || (screen || state.screen);
   }
 
   // Validation messages appear inline, right above the screen's buttons, and stay until the requester changes something.
@@ -444,8 +498,9 @@
     opts = opts || {};
     snapshot();
     if (opts.record !== false) {
-      state.history.push({screen: state.screen, trailLen: state.trail.length});
+      state.history.push({screen: state.screen, trailLen: state.screenTrailStart});
     }
+    state.screenTrailStart = state.trail.length;
     state.screen = screen;
     render();
     scrollTop();
@@ -457,6 +512,7 @@
     var prev = state.history.pop();
     if (!prev) { return goLanding(); }
     state.trail = state.trail.slice(0, prev.trailLen);
+    state.screenTrailStart = prev.trailLen;
     state.screen = prev.screen;
     render();
     scrollTop();
@@ -473,6 +529,7 @@
     state.trail = [];
     state.history = [];
     state.saved = {};
+    state.screenTrailStart = 0;
     state.submitted = false;
     state.firstName = '';
     state.lastName = '';
@@ -1562,6 +1619,203 @@
     applyNotes();
   });
   applyNotes();
+
+  // ---------- Stage 1 prototype: three layouts over the same questions ----------
+  // wizard = one screen at a time (original); page = one continuous page, finished sections stay visible above;
+  // hub = an overview of the four sections, each opened in a sheet. Remove the unchosen ones after Stage 1.
+  var LAYOUTS = ['wizard', 'page', 'hub'];
+  var layout = (function(){
+    var q = /[?&]layout=(\w+)/.exec(location.search);
+    if (q && LAYOUTS.indexOf(q[1]) >= 0) return q[1];
+    try { var v = localStorage.getItem('ucomm_layout'); if (LAYOUTS.indexOf(v) >= 0) return v; } catch(e){}
+    return 'wizard';
+  })();
+  var rootMain = main;
+  var SECTIONS = ['Request type', 'Your info', 'Details', 'Review and submit'];
+  var SECTION_HELP = ['What you need from UCOMM.', 'Who you are and when you need it.', 'The specifics of your request.', 'Check everything, then submit.'];
+  var CHECK_SVG = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  // Requester-facing names for finished sections (screenLabel() holds the reviewer-facing names).
+  function sectionTitle(screen){
+    return screen === 'landing' ? 'Request type' : screen === 'contact' ? 'Your info' : screenLabel(screen);
+  }
+  function secOf(screen){
+    return (screen === 'landing' || screen === 'slate') ? 0 : screen === 'contact' ? 1 : screen === 'review' ? 3 : 2;
+  }
+  // Every screen visited so far, with the answers given on it.
+  function entries(){
+    var list = state.history.map(function(h, i){ return {screen:h.screen, start:h.trailLen, idx:i}; });
+    list.push({screen:state.screen, start:state.screenTrailStart, idx:state.history.length, current:true});
+    list.forEach(function(e, i){
+      var end = i + 1 < list.length ? list[i+1].start : state.trail.length;
+      e.answers = state.trail.slice(e.start, end);
+    });
+    return list;
+  }
+  function answerList(answers, max){
+    max = max || 99;
+    var shown = answers.slice(0, max).map(function(t){
+      return '<li><span class="k">'+esc(t.q)+':</span> '+esc(t.a ? fmtDate(t.a) : '—')+'</li>';
+    }).join('');
+    if (answers.length > max) shown += '<li class="more">+ '+(answers.length - max)+' more</li>';
+    return '<ul class="sum-list">'+shown+'</ul>';
+  }
+  function editTo(idx){
+    snapshot();
+    var e = entries()[idx];
+    state.trail = state.trail.slice(0, e.start);
+    state.history = state.history.slice(0, idx);
+    state.screenTrailStart = e.start;
+    state.screen = e.screen;
+    state.submitted = false;
+    state.sheetOpen = layout === 'hub' && secOf(e.screen) !== 0;
+    render(); scrollTop(); focusTitle();
+  }
+  function bindEdits(root){
+    root.querySelectorAll('[data-edit]').forEach(function(btn){
+      btn.addEventListener('click', function(){ editTo(parseInt(btn.getAttribute('data-edit'), 10)); });
+    });
+  }
+
+  // Render the normal screen into a container instead of the whole main area.
+  var baseRender = render;
+  function renderScreenInto(el){
+    main = el;
+    try { baseRender(); } finally { main = rootMain; }
+  }
+
+  function renderPage(){
+    var list = entries();
+    var past = state.screen === 'review' ? [] : list.filter(function(e){ return !e.current; });
+    rootMain.innerHTML = past.map(function(e){
+      return '<section class="sum-card"><div class="sum-head"><span class="sum-check" aria-hidden="true">'+CHECK_SVG+'</span>' +
+        '<h3 class="sum-title">'+esc(sectionTitle(e.screen))+'</h3>' +
+        '<button type="button" class="sum-edit" data-edit="'+e.idx+'" aria-label="Edit '+esc(sectionTitle(e.screen))+'">Edit</button></div>' +
+        answerList(e.answers) + '</section>';
+    }).join('') + '<div id="pageActive" class="page-active"></div>';
+    bindEdits(rootMain);
+    renderScreenInto(document.getElementById('pageActive'));
+  }
+
+  function renderHub(){
+    var list = entries();
+    var cur = secOf(state.screen);
+    var html = SECTIONS.map(function(name, k){
+      var bySec = list.filter(function(e){ return secOf(e.screen) === k; });
+      var answers = [].concat.apply([], bySec.map(function(e){ return e.answers; }));
+      var cls = k < cur ? 'done' : k === cur ? 'current' : 'locked';
+      var badge = k < cur ? '<span class="sum-check" aria-hidden="true" style="width:26px;height:26px">'+CHECK_SVG+'</span>' : '<span class="hub-n" aria-hidden="true">'+(k+1)+'</span>';
+      var status = k < cur ? 'Done' : k === cur ? 'Up next' : 'Not started';
+      var body = '';
+      if (k < cur){
+        body = answerList(answers, 4);
+      } else if (k === cur && k === 0){
+        body = '<div class="hub-inline" id="hubInline"></div>';
+      } else if (k === cur){
+        body = '<p class="hub-desc">'+esc(SECTION_HELP[k])+'</p><div class="hub-go"><button type="button" class="btn btn-primary" id="hubContinue">'+(state.saved[state.screen] ? 'Continue' : 'Start')+': '+esc(name)+'</button></div>';
+      } else {
+        body = '<p class="hub-desc">'+esc(SECTION_HELP[k])+'</p>';
+      }
+      return '<section class="hub-sec '+cls+'" aria-label="'+esc(name)+', '+status+'"><div class="sum-head">'+badge+
+        '<h3 class="sum-title">'+esc(name)+'</h3>' +
+        (k < cur && bySec.length ? '<button type="button" class="sum-edit" data-edit="'+bySec[0].idx+'" aria-label="Edit '+esc(name)+'">Edit</button>' : '') +
+        '</div>' + body + '</section>';
+    }).join('');
+    rootMain.innerHTML = '<div id="hubBody">' + html + '</div><div id="sheetHost"></div>';
+    bindEdits(rootMain);
+    var cont = document.getElementById('hubContinue');
+    if (cont) cont.addEventListener('click', function(){ state.sheetOpen = true; render(); focusTitle(); });
+    if (cur === 0){
+      renderScreenInto(document.getElementById('hubInline'));
+    } else if (state.sheetOpen){
+      var host = document.getElementById('sheetHost');
+      host.innerHTML = '<div class="sheet-backdrop" id="sheetBackdrop"><div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(SECTIONS[cur])+'">' +
+        '<div class="sheet-head"><span class="sheet-sec">Step '+(cur+1)+' of 4 · '+esc(SECTIONS[cur])+'</span>' +
+        '<button type="button" class="sheet-close" id="sheetClose">Close</button></div>' +
+        '<div class="sheet-body" id="sheetBody"></div></div></div>';
+      renderScreenInto(document.getElementById('sheetBody'));
+      document.getElementById('sheetClose').addEventListener('click', closeSheet);
+      document.getElementById('sheetBackdrop').addEventListener('click', function(e){ if (e.target === this) closeSheet(); });
+    }
+    var sheetShown = !!(state.sheetOpen && cur !== 0);
+    document.body.classList.toggle('sheet-open', sheetShown);
+    // While the sheet is open, everything behind it is out of reach for keyboard and screen readers.
+    ['hubBody'].forEach(function(id){ var el = document.getElementById(id); if (el) el.inert = sheetShown; });
+    document.querySelectorAll('.band, .demo-banner, .layout-switch').forEach(function(el){ el.inert = sheetShown; });
+  }
+  function closeSheet(){
+    snapshot();
+    state.sheetOpen = false;
+    render();
+    var c = document.getElementById('hubContinue');
+    if (c) c.focus();
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && layout === 'hub' && state.sheetOpen) closeSheet();
+  });
+
+  render = function(){
+    document.body.setAttribute('data-layout', layout);
+    if (layout === 'page') return renderPage();
+    if (layout === 'hub') return renderHub();
+    document.body.classList.remove('sheet-open');
+    document.querySelectorAll('.band, .demo-banner, .layout-switch').forEach(function(el){ el.inert = false; });
+    baseRender();
+  };
+
+  var baseGo = go;
+  go = function(screen, opts){
+    if (layout === 'hub'){
+      var from = secOf(state.screen), to = secOf(screen);
+      // Picking a request type opens the next section; finishing any later section returns to the overview.
+      if (from !== to) state.sheetOpen = from === 0;
+    }
+    baseGo(screen, opts);
+  };
+  var baseBack = back;
+  back = function(){
+    var prev = state.history[state.history.length - 1];
+    // In the overview, Back on a section's first screen closes the sheet instead of leaving the section.
+    if (layout === 'hub' && state.sheetOpen && prev && secOf(prev.screen) !== secOf(state.screen) && secOf(prev.screen) !== 0){
+      return closeSheet();
+    }
+    baseBack();
+  };
+  var baseScrollTop = scrollTop;
+  scrollTop = function(){
+    if (layout === 'page' && state.screen !== 'landing'){
+      var a = document.getElementById('pageActive');
+      if (a){ a.scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); return; }
+    }
+    if (layout === 'hub' && state.sheetOpen){
+      var sh = document.querySelector('.sheet');
+      if (sh){ sh.scrollTop = 0; return; }
+    }
+    baseScrollTop();
+  };
+  var baseDone = renderDone;
+  renderDone = function(){
+    document.body.classList.remove('sheet-open');
+    document.querySelectorAll('.band, .demo-banner, .layout-switch').forEach(function(el){ el.inert = false; });
+    main = rootMain;
+    baseDone();
+  };
+
+  var switchBtns = document.querySelectorAll('.layout-switch button');
+  function syncSwitch(){
+    switchBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-layout') === layout ? 'true' : 'false'); });
+  }
+  switchBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      if (state.submitted) return notify('Start a new request to switch layouts');
+      snapshot();
+      layout = b.getAttribute('data-layout');
+      try { localStorage.setItem('ucomm_layout', layout); } catch(e){}
+      state.sheetOpen = false;
+      syncSwitch();
+      render();
+    });
+  });
+  syncSwitch();
 
   renderFeedbackList();
   render();
