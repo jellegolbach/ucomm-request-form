@@ -214,6 +214,9 @@
 
   .fb-toggle[hidden], .fb-panel[hidden]{ display:none !important; }
   .submit-error{ margin-top:18px; border:1px solid var(--accent-text); background:var(--accent-soft); border-radius:8px; padding:10px 12px; }
+  .demo-banner{ background:var(--warn-soft); color:var(--warn); border-bottom:1px solid var(--border); }
+  .demo-banner p{ max-width:880px; margin:0 auto; padding:10px 20px; font-size:0.92rem; line-height:1.4; }
+  .demo-banner b{ font-weight:700; }
   @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
@@ -233,6 +236,7 @@
     </div>
   </div>
 </header>
+<div class="demo-banner" role="note"><p><b>Demo only.</b> This is a preview of a proposed UCOMM request form, not an official university system. Nothing you submit is sent anywhere.</p></div>
 
 <div class="wrap">
   <ol class="steps" id="steps" aria-label="Progress"></ol>
@@ -1409,27 +1413,21 @@
       var btn = this;
       var old = document.getElementById('submitError');
       if (old) old.parentNode.removeChild(old);
+      // DEMO: the request is built but never sent. No network call, no email.
       var p = buildSubmission();
-      var text = 'Subject: ' + p.subject + '\n\n' + p.summary;
-      // Copy first (only works inside the click), in case the email app trims a long message.
-      try { navigator.clipboard.writeText(text).catch(function(){}); } catch (e) {}
-      var mailto = 'mailto:' + UCOMM_EMAIL + '?subject=' + encodeURIComponent(p.subject) + '&body=' + encodeURIComponent(p.summary);
-      window.__lastMailto = mailto;   // read by the automated tests
-      state.lastRequestText = text;
-      state.lastMailto = mailto;
-      window.location.href = mailto;
+      state.lastRequestText = 'Subject: ' + p.subject + '\n\n' + p.summary;
+      window.__lastSubmission = p;   // read by the automated tests
       state.submitted = true;
       renderDone();
     });
   }
 
-  // Everything the requester answered, as one readable list, plus a few fields Netlify can sort and reply on.
+  // Everything the requester answered, as one readable list, plus a few summary fields.
   function contactValue(id){
     var saved = state.saved.contact || [];
     for (var i = 0; i < saved.length; i++) if (saved[i].id === id) return saved[i].value;
     return '';
   }
-  var UCOMM_EMAIL = 'ucwebmaster@ucumberlands.edu';
   function buildSubmission(){
     var catName = (CATEGORIES.filter(function(c){ return c.id === state.category; })[0] || {}).name || '';
     var name = ((state.firstName || '') + ' ' + (state.lastName || '')).trim();
@@ -1453,14 +1451,14 @@
     var first = state.firstName ? ', ' + state.firstName : '';
     main.innerHTML = '<div class="card">' +
       '<div class="success-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
-      screenHead('Almost done', 'Send the email to finish', 'Your email app opened with your request already filled in and addressed to UCOMM. Press Send there and you’re done. UCOMM will follow up by email.') +
-      '<div class="note-box">Email app didn’t open? Your request is copied. Paste it into a new email to <b>' + esc(UCOMM_EMAIL) + '</b>, or use the buttons below.</div>' +
-      '<div class="actions"><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" id="reopenMail" href="' + esc(state.lastMailto || '#') + '">Open email again</a><button type="button" class="btn" id="copyRequestBtn">Copy request</button></span><button type="button" class="btn btn-primary" id="newRequestBtn">Start a new request</button></div>' +
+      screenHead('Demo complete', 'Request received', 'Thanks' + first + '. In the live version, this is where UCOMM would receive your request and follow up by email.') +
+      '<div class="note-box"><b>Demo only:</b> nothing was sent. You can copy your request below to see exactly what UCOMM would get.</div>' +
+      '<div class="actions"><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="copyRequestBtn">Copy request</button></span><button type="button" class="btn btn-primary" id="newRequestBtn">Start a new request</button></div>' +
       '</div>';
     document.getElementById('newRequestBtn').addEventListener('click', goLanding);
     document.getElementById('copyRequestBtn').addEventListener('click', function(){
       var t = state.lastRequestText || '';
-      try { navigator.clipboard.writeText(t).then(function(){ notify('Request copied'); }, function(){ notify('Couldn’t copy automatically. Select the text in your email instead.'); }); }
+      try { navigator.clipboard.writeText(t).then(function(){ notify('Request copied'); }, function(){ notify('Couldn’t copy automatically.'); }); }
       catch (e) { notify('Couldn’t copy automatically.'); }
     });
     focusTitle();
